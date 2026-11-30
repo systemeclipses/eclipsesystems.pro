@@ -1,3 +1,4 @@
+import {assertContactPermitted,isPermanentlyExcludedContact} from '@/lib/contact-exclusions';
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -29,6 +30,7 @@ async function sendBookingNotification(data: z.infer<typeof demoRequestSchema>, 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return false;
 
+  assertContactPermitted(notificationRecipients());
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -39,7 +41,7 @@ async function sendBookingNotification(data: z.infer<typeof demoRequestSchema>, 
     body: JSON.stringify({
       from: process.env.DEMO_NOTIFICATION_FROM ?? "Eclipse Systems <info@eclipsesystems.pro>",
       to: notificationRecipients(),
-      reply_to: data.email,
+      ...(isPermanentlyExcludedContact(data.email)?{}:{reply_to:data.email}),
       subject: `${timekeeping ? "Eclipse Timekeeping walkthrough" : "Eclipse Systems demo"} request from ${data.name}`,
       text: [
         timekeeping ? "A new Eclipse Timekeeping inquiry was submitted on clockeclipse.com." : "A new demo request was submitted on eclipsesystems.pro.",
