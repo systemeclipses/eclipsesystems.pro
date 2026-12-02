@@ -8,7 +8,9 @@ const productLinks = [
   ["Engagements", "/pricing"],
   ["Industries", "/industries"],
   ["Demo environments", "/demos"],
-  ["Eclipse Timekeeping", "https://clockeclipse.com"]
+  ["Eclipse Timekeeping", "https://clockeclipse.com"],
+  ["Founding 25 · Employers", "https://clockeclipse.com/founders?utm_source=eclipsesystems&utm_medium=referral&utm_campaign=systems-footer-founders"],
+  ["Partner Network · Service firms", "https://clockeclipse.com/partners?utm_source=eclipsesystems&utm_medium=referral&utm_campaign=systems-footer-partners"]
 ] as const;
 
 const resourceLinks = [
