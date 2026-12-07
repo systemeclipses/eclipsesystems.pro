@@ -41,7 +41,7 @@ async function sendBookingNotification(data: z.infer<typeof demoRequestSchema>, 
     body: JSON.stringify({
       from: process.env.DEMO_NOTIFICATION_FROM ?? "Eclipse Systems <info@eclipsesystems.pro>",
       to: notificationRecipients(),
-      ...(isPermanentlyExcludedContact(data.email)?{}:{reply_to:data.email}),
+      ...(isPermanentlyExcludedContact(data.email,data.businessName)?{}:{reply_to:data.email}),
       subject: `${timekeeping ? "Eclipse Timekeeping walkthrough" : "Eclipse Systems demo"} request from ${data.name}`,
       text: [
         timekeeping ? "A new Eclipse Timekeeping inquiry was submitted on clockeclipse.com." : "A new demo request was submitted on eclipsesystems.pro.",
@@ -75,6 +75,12 @@ export async function POST(request: Request) {
 
   if (!parsed.success) {
     return NextResponse.json({ error: "Please complete every field before scheduling a demo." }, { status: 400 });
+  }
+
+  // A known excluded business must not enter any delivery or follow-up pipeline,
+  // including when its representative supplies a personal email address.
+  if (isPermanentlyExcludedContact(parsed.data.email, parsed.data.businessName)) {
+    return NextResponse.json({ error: "This request cannot be submitted through this form." }, { status: 409 });
   }
 
   const webhookUrl = process.env.DEMO_REQUEST_WEBHOOK_URL;
