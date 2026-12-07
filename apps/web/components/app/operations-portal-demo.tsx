@@ -2086,26 +2086,28 @@ function ScheduleCalendarPanel({ scope }: { scope: PermissionScope }) {
 function ClockInWidget({ employeeId, onReport }: { employeeId: string; onReport?: () => void }) {
   const store = useOperationsPortalStore();
   const [location, setLocation] = useState<"Office" | "Home" | "Field">("Office");
-  const [now, setNow] = useState(() => new Date());
+  // Keep cached server HTML and the first browser render identical. Start local time after hydration.
+  const [now, setNow] = useState<Date | null>(null);
   const employee = store.employees.find((item) => item.id === employeeId) ?? store.employees[0];
   const current = store.timeEntries.find((entry) => entry.employeeId === employeeId && entry.clockedIn);
   const todaysEntries = store.timeEntries.filter((entry) => entry.employeeId === employeeId && entry.date === "Today");
-  const todaysHours = todaysEntries.reduce((sum, entry) => sum + entryHours(entry, now), 0);
-  const clockTime = now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit", hour12: true });
+  const todaysHours = todaysEntries.reduce((sum, entry) => sum + (now ? entryHours(entry, now) : entry.hours), 0);
+  const clockTime = now ? now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit", hour12: true }) : "--:--:-- --";
   const [clockValue, meridiem] = clockTime.split(" ");
   const lastPunch = current
-    ? `Last clocked in at ${formatPunchTime(current.clockStartedAt) ?? punchTimeFromShift(current.shift, "in")}`
+    ? `Last clocked in at ${(now ? formatPunchTime(current.clockStartedAt) : null) ?? punchTimeFromShift(current.shift, "in")}`
     : todaysEntries.length
-      ? `Last clocked out at ${formatPunchTime(todaysEntries[0].clockEndedAt) || punchTimeFromShift(todaysEntries[0].shift, "out")}`
+      ? `Last clocked out at ${(now ? formatPunchTime(todaysEntries[0].clockEndedAt) : null) || punchTimeFromShift(todaysEntries[0].shift, "out")}`
       : "Last clocked out: no punches today";
 
   useEffect(() => {
+    setNow(new Date());
     const timer = window.setInterval(() => setNow(new Date()), 1000);
     return () => window.clearInterval(timer);
   }, []);
 
   return (
-    <section className="grid content-start gap-4 rounded-md border border-border bg-white/90 p-4 shadow-sm dark:border-white/10 dark:bg-[#15231a]">
+    <section aria-label="Sample employee time clock" className="grid content-start gap-4 rounded-md border border-border bg-white/90 p-4 shadow-sm dark:border-white/10 dark:bg-[#15231a]">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="truncate text-sm font-bold text-ink dark:text-cream">Hi, {employee.name}</p>
@@ -2132,7 +2134,7 @@ function ClockInWidget({ employeeId, onReport }: { employeeId: string; onReport?
       </button>
       <div className="rounded-md bg-cream/70 px-4 py-3 text-center dark:bg-white/8">
         <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground dark:text-white/58">{current ? "Current session" : "Today total"}</p>
-        <p className="mt-1 text-2xl font-black text-primary tabular-nums dark:text-secondary">{(current ? entryHours(current, now) : todaysHours).toFixed(2)}h</p>
+        <p className="mt-1 text-2xl font-black text-primary tabular-nums dark:text-secondary">{(current ? (now ? entryHours(current, now) : current.hours) : todaysHours).toFixed(2)}h</p>
       </div>
     </section>
   );
