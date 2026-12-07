@@ -32,6 +32,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Verify guarded delivery without sending mail
+        run: pnpm --filter @eclipsesystems/web exec vitest run __tests__/demo-delivery.test.ts __tests__/signup-alert.test.ts
       - run: pnpm --filter @eclipsesystems/web build
       - name: Audit the production public pages
         run: pnpm dlx @lhci/cli@0.16.1 autorun
