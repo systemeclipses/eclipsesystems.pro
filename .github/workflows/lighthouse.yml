@@ -6,6 +6,7 @@ on:
       - "apps/web/**"
       - "lighthouserc.js"
       - "scripts/assert-lighthouse-reports.cjs"
+      - "scripts/check-demo-hydration.mjs"
       - "pnpm-lock.yaml"
       - "package.json"
       - ".github/workflows/lighthouse.yml"
@@ -35,6 +36,8 @@ jobs:
       - name: Verify guarded delivery without sending mail
         run: pnpm --filter @eclipsesystems/web exec vitest run __tests__/demo-delivery.test.ts __tests__/signup-alert.test.ts
       - run: pnpm --filter @eclipsesystems/web build
+      - name: Verify demo hydration and local clock actions
+        run: node scripts/check-demo-hydration.mjs
       - name: Audit the production public pages
         run: pnpm dlx @lhci/cli@0.16.1 autorun
       - name: Verify audit completeness
