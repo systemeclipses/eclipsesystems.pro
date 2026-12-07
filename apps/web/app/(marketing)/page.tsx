@@ -386,7 +386,8 @@ export default function LandingPage() {
           <div className="relative z-10 mx-auto flex min-h-[calc(100vh-1.5rem)] max-w-[112rem] flex-col px-5 py-7 md:px-10">
             <HomePillHeader />
 
-            <div className="motion-rise-delay grid flex-1 place-items-center pb-20 pt-16 text-center md:pb-28">
+            {/* Keep the primary message visible on first paint; artwork retains its motion. */}
+            <div className="grid flex-1 place-items-center pb-20 pt-16 text-center md:pb-28">
               <div className="w-full max-w-[104rem]">
                 <h1 className="text-[clamp(2.65rem,5vw,6.65rem)] leading-[0.96] text-[#f9e8d2] drop-shadow-[0_16px_34px_rgba(0,0,0,.36)]">
                   <span className="block md:whitespace-nowrap font-title">Custom business software.</span>
