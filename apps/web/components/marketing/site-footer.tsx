@@ -77,9 +77,7 @@ export function SiteFooter() {
         <div className="mx-auto flex max-w-[104rem] flex-col gap-3 px-5 py-5 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Eclipse Systems. All rights reserved.</p>
           <div className="flex gap-4">
-            <Link href="/privacy" className="hover:text-cream">Privacy</Link>
-            <Link href="/terms" className="hover:text-cream">Terms</Link>
-            <Link href="/security" className="hover:text-cream">Security</Link>
+            <Link href="/contact" className="hover:text-cream">Privacy, terms or security questions? Contact us</Link>
           </div>
         </div>
       </div>

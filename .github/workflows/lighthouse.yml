@@ -4,10 +4,24 @@ on:
   pull_request:
     paths:
       - "apps/web/**"
+      - "lighthouserc.js"
+      - "scripts/assert-lighthouse-reports.cjs"
+      - "pnpm-lock.yaml"
+      - "package.json"
+      - ".github/workflows/lighthouse.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   lighthouse:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -19,4 +33,17 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @eclipsesystems/web build
-      - run: pnpm dlx @lhci/cli@0.14.0 autorun --collect.startServerCommand="pnpm --filter @eclipsesystems/web start" --assert.assertions.categories:performance='["error",{"minScore":0.9}]'
+      - name: Audit the production public pages
+        run: pnpm dlx @lhci/cli@0.16.1 autorun
+      - name: Verify audit completeness
+        if: always()
+        run: node scripts/assert-lighthouse-reports.cjs
+      - name: Save page-quality evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse-${{ github.sha }}-${{ github.run_attempt }}
+          path: .lighthouseci/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7

@@ -49,13 +49,13 @@ export default function ContactPage({ searchParams }: { searchParams?: { demo?: 
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#314839] text-[#f9e8d2]">
                   <Mail className="h-5 w-5" />
                 </span>
-                <p className="text-right text-sm font-bold uppercase tracking-[0.16em] text-[#314839]/62">Email</p>
+                <p className="text-right text-sm font-bold uppercase tracking-[0.16em] text-[#314839]/85">Email</p>
               </div>
               <a href="mailto:info@eclipsesystems.pro" className="mt-4 block rounded-[1rem] border border-[#d8d0c1] bg-white p-4 transition hover:border-[#314839]/35 hover:bg-[#eef1e5]">
-                <span className="block text-sm font-bold text-[#314839]/62">General inquiries</span>
+                <span className="block text-sm font-bold text-[#314839]/85">General inquiries</span>
                 <span className="mt-1 block break-all text-lg font-black text-[#172219]">info@eclipsesystems.pro</span>
               </a>
-              <p className="mt-4 text-sm font-semibold leading-6 text-[#314839]/70">Email us for project ideas, workflow questions, partnerships, or a quick intro.</p>
+              <p className="mt-4 text-sm font-semibold leading-6 text-[#314839]/85">Email us for project ideas, workflow questions, partnerships, or a quick intro.</p>
             </div>
 
             <div className="rounded-[1.5rem] border border-[#d8d0c1] bg-[#fbfaf6] p-6 shadow-xl shadow-[#172219]/5">
@@ -63,24 +63,24 @@ export default function ContactPage({ searchParams }: { searchParams?: { demo?: 
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#314839] text-[#f9e8d2]">
                   <Phone className="h-5 w-5" />
                 </span>
-                <p className="text-right text-sm font-bold uppercase tracking-[0.16em] text-[#314839]/62">Phone</p>
+                <p className="text-right text-sm font-bold uppercase tracking-[0.16em] text-[#314839]/85">Phone</p>
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 <a href="tel:+12054702455" className="rounded-[1rem] border border-[#d8d0c1] bg-white p-4 transition hover:border-[#314839]/35 hover:bg-[#eef1e5]">
-                  <span className="block text-sm font-bold text-[#314839]/62">John Wittig</span>
+                  <span className="block text-sm font-bold text-[#314839]/85">John Wittig</span>
                   <span className="mt-1 block text-xl font-black text-[#172219]">(205) 470-2455</span>
                 </a>
                 <a href="tel:+12059554028" className="rounded-[1rem] border border-[#d8d0c1] bg-white p-4 transition hover:border-[#314839]/35 hover:bg-[#eef1e5]">
-                  <span className="block text-sm font-bold text-[#314839]/62">Garrett Helmers</span>
+                  <span className="block text-sm font-bold text-[#314839]/85">Garrett Helmers</span>
                   <span className="mt-1 block text-xl font-black text-[#172219]">(205) 955-4028</span>
                 </a>
               </div>
-              <p className="mt-4 text-sm font-semibold leading-6 text-[#314839]/70">Call or text either of us when a quick conversation is easier than email.</p>
+              <p className="mt-4 text-sm font-semibold leading-6 text-[#314839]/85">Call or text either of us when a quick conversation is easier than email.</p>
             </div>
           </div>
 
           <div className="mt-5 rounded-[1.5rem] border border-[#cbd3b0] bg-[#eef1e5] p-6">
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#314839]/62">Socials</p>
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#314839]/85">Socials</p>
             <div className="mt-4 flex flex-wrap gap-3">
               {socialLinks.map((social) => {
                 const Icon = social.icon;
@@ -98,9 +98,9 @@ export default function ContactPage({ searchParams }: { searchParams?: { demo?: 
 
         <div className="rounded-[2rem] border border-[#d8d0c1] bg-[#fbfaf6] p-5 shadow-2xl shadow-[#172219]/8 md:p-7">
           <div className="mb-6">
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#314839]/62">Send a message</p>
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#314839]/85">Send a message</p>
             <h2 className="mt-3 font-title text-5xl leading-none text-[#172219] md:text-6xl">Tell us what you need.</h2>
-            <p className="mt-4 text-sm font-semibold leading-6 text-[#314839]/70 md:whitespace-nowrap">
+            <p className="mt-4 text-sm font-semibold leading-6 text-[#314839]/85 md:whitespace-nowrap">
               Want a demo? We&apos;d love to show you around. If it&apos;s just a question, we&apos;re happy to help with that too.
             </p>
           </div>

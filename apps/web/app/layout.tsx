@@ -4,17 +4,17 @@ import { StructuredData } from "@/components/seo/structured-data";
 import "./globals.css";
 
 const seatren = localFont({
-  src: "../../../Seatren.otf",
+  src: "../public/fonts/Seatren.woff2",
   variable: "--font-seatren",
   display: "swap"
 });
 
 const helvena = localFont({
   src: [
-    { path: "../../../Helvena-Regular.otf", weight: "400", style: "normal" },
-    { path: "../../../Helvena-Medium.otf", weight: "500", style: "normal" },
-    { path: "../../../Helvena-Semibold.otf", weight: "600", style: "normal" },
-    { path: "../../../Helvena-Bold.otf", weight: "700", style: "normal" }
+    { path: "../public/fonts/Helvena-Regular.woff2", weight: "400", style: "normal" },
+    { path: "../public/fonts/Helvena-Medium.woff2", weight: "500", style: "normal" },
+    { path: "../public/fonts/Helvena-Semibold.woff2", weight: "600", style: "normal" },
+    { path: "../public/fonts/Helvena-Bold.woff2", weight: "700", style: "normal" }
   ],
   variable: "--font-helvena",
   display: "swap"
