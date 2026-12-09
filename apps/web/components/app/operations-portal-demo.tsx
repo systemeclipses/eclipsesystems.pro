@@ -38,6 +38,8 @@ import {
   UsersRound
 } from "lucide-react";
 import { portalBrand } from "@/lib/portal-brand";
+import { demoDayDistance } from "@/lib/demo-calendar";
+import { portalDemoReferenceDay } from "@/lib/operations-portal-data";
 import { applyEclipseTheme, getStoredThemePreference, playEclipseTransition, resolveThemePreference, saveAccountThemePreference, type ThemePreference } from "@/components/app/theme-toggle";
 import { type CourseCatalogItem, type PortalMessage, type PortalRole, type PortalViewer, type StaffShift, type StaffTimeEntry, type TicketCategory, type TrainingAssignment } from "@/lib/operations-portal-data";
 import { getClientName, invoiceTotal, useOperationsPortalStore, visibleForViewer, type ClientDocument, type ClientInvoice, type ClientProject, type DemoHighlight, type MessageThread, type SupportTicket } from "@/lib/operations-portal-store";
@@ -1551,9 +1553,10 @@ function ExecutiveDashboardPanel({ scope }: { scope: PermissionScope }) {
   const periodMultiplier = period === "today" ? 1 : period === "week" ? 5 : 14;
   const periodEntries = entries.slice(0, periodMultiplier * (scope === "self" ? 1 : 4));
   const periodHours = periodEntries.reduce((sum, entry) => sum + entryHours(entry), 0);
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const dueAge = (invoice: ClientInvoice) => Math.floor((today.getTime() - new Date(`${invoice.dueDate}T00:00:00`).getTime()) / 86_400_000);
+  const dueAge = (invoice: ClientInvoice) => {
+    const distance = demoDayDistance(invoice.dueDate, portalDemoReferenceDay);
+    return distance === null ? Number.NaN : -distance;
+  };
   const invoiceStatusTone: Record<ClientInvoice["status"], string> = {
     paid: "bg-[#78A887]",
     sent: "bg-[#7EA0B7]",
@@ -1715,7 +1718,7 @@ function ExecutiveDashboardPanel({ scope }: { scope: PermissionScope }) {
       </div>
       <div className="grid gap-5 xl:grid-cols-[1fr_1fr_360px]">
         <DashboardQueuePanel title={admin ? "Invoice pipeline" : "Workload queues"} summary={admin ? `${money(paid)} collected · ${money(receivable)} open` : `${openTickets.length} tickets · ${pendingApprovals.length} approvals`} items={admin ? invoicePipeline : workloadQueue} onOpen={(page) => store.setActivePage(page)} />
-        <DashboardQueuePanel title={admin ? "Cash collection queue" : "Coverage and follow-up"} summary={admin ? "Due-date buckets from live invoices" : "Schedule, time, training, and tasks"} items={admin ? collectionBuckets : coverageQueue} onOpen={(page) => store.setActivePage(page)} />
+        <DashboardQueuePanel title={admin ? "Cash collection queue" : "Coverage and follow-up"} summary={admin ? "Sample invoice dates · UTC calendar" : "Schedule, time, training, and tasks"} items={admin ? collectionBuckets : coverageQueue} onOpen={(page) => store.setActivePage(page)} />
         <section className="rounded-xl border border-border bg-white/70 p-5 dark:border-white/10 dark:bg-[#12231a]">
           <p className="text-sm font-semibold text-primary dark:text-secondary">Recent activity</p>
           <div className="mt-4 grid gap-3">
@@ -2678,12 +2681,13 @@ function DraggableTicketCard({ ticket, clientName, selected, onSelect, onOpen }:
 }
 
 function isTicketOverdue(ticket: SupportTicket) {
-  return Boolean(ticket.dueDate && !["resolved", "closed"].includes(ticket.status) && new Date(`${ticket.dueDate}T23:59:59`).getTime() < Date.now());
+  const days = demoDayDistance(ticket.dueDate ?? "", portalDemoReferenceDay);
+  return days !== null && days < 0 && !["resolved", "closed"].includes(ticket.status);
 }
 
 function ticketSlaLabel(ticket: SupportTicket) {
-  if (!ticket.dueDate) return "No SLA";
-  const days = Math.ceil((new Date(`${ticket.dueDate}T23:59:59`).getTime() - Date.now()) / 86400000);
+  const days = demoDayDistance(ticket.dueDate ?? "", portalDemoReferenceDay);
+  if (days === null) return "No SLA";
   if (days < 0) return `${Math.abs(days)}d overdue`;
   if (days === 0) return "Due today";
   if (days === 1) return "Due tomorrow";

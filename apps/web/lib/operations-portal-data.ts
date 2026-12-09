@@ -1,4 +1,8 @@
 import { lmsCourseCatalog } from "@/lib/operations-lms-content";
+import { demoDateOffset } from "@/lib/demo-calendar";
+
+// Each sample scenario uses one shared calendar anchor, including cached HTML.
+export const portalDemoReferenceDay = new Date().toISOString().slice(0, 10);
 
 export type PortalRole = "owner" | "admin" | "manager" | "employee" | "client";
 
@@ -578,8 +582,6 @@ const tickets: SupportTicket[] = Array.from({ length: 32 }, (_, index) => {
   const priority = client.id === "client-cahaba" && index % clients.length === 4 ? "high" : ["normal", "high", "low"][index % 3] as SupportTicket["priority"];
   const category = ["HVAC", "Electrical", "Facilities", "Billing", "Access", "Other"][index % 6] as TicketCategory;
   const dueOffset = priority === "high" ? index % 5 - 1 : index % 9 + 1;
-  const dueDate = new Date();
-  dueDate.setDate(dueDate.getDate() + dueOffset);
   const createdBody = "Opened with site notes, asset history, and the requested service window.";
   const staffBody = "Reviewing the last work order and coordinating the next step.";
   const publicKind = source === "client" ? "public_reply" : "internal_note";
@@ -591,7 +593,7 @@ const tickets: SupportTicket[] = Array.from({ length: 32 }, (_, index) => {
     status,
     priority,
     category,
-    dueDate: dueDate.toISOString().slice(0, 10),
+    dueDate: demoDateOffset(portalDemoReferenceDay, dueOffset),
     tags: [category.toLowerCase(), priority === "high" ? "sla" : "routine", source],
     resolvedAt: status === "resolved" ? rel(-1) : null,
     closedAt: null,
@@ -672,7 +674,7 @@ function seededTrainingFor(employeeId: string, courseId: string, status: Trainin
     status,
     reason,
     due: status === "overdue" ? due(-3) : due(offset),
-    dueDate: status === "overdue" ? new Date(Date.now() - 3 * 86400000).toISOString().slice(0, 10) : new Date(Date.now() + offset * 86400000).toISOString().slice(0, 10),
+    dueDate: demoDateOffset(portalDemoReferenceDay, status === "overdue" ? -3 : offset),
     progress,
     currentLesson: Math.max(0, Math.floor((progress / 100) * course.lessons.length) - 1),
     certificateIssued: status === "complete" ? rel(-(Math.abs(offset) + 4)) : undefined,
