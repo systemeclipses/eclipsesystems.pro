@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight,
   BriefcaseBusiness,
   Check,
   LayoutDashboard,
@@ -88,7 +87,7 @@ export function DemoLibrary() {
               See what Eclipse can do for your team.
             </h1>
             <p className="mt-8 max-w-3xl text-base font-semibold leading-7 text-white/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] md:text-lg">
-              Explore four working environments built around operations, customer access, sales, and commerce.
+              Explore sample workflows for operations, customer access, sales, and commerce. Find a starting point, then discuss what your business needs.
             </p>
           </div>
         </div>
@@ -136,6 +135,7 @@ export function DemoLibrary() {
         >
           <div className="grid lg:grid-cols-[1.06fr_0.94fr]">
             <div className="relative min-h-[360px] overflow-hidden bg-[#172219] md:min-h-[560px]">
+              <span className="absolute left-5 top-5 z-10 rounded-full border border-white/30 bg-[#173c30] px-3 py-1.5 text-xs font-semibold text-white">Illustrative preview</span>
               <Image
                 key={detail.image}
                 src={detail.image}
@@ -150,10 +150,11 @@ export function DemoLibrary() {
                   <p className="mt-1 text-lg font-bold">{selected.audience}</p>
                 </div>
                 <Link
-                  href={selected.href}
+                  href={selected.slug === "storefront" ? "/shop" : selected.href}
+                  data-growth-demo={selected.slug === "storefront" ? "storefront" : undefined}
                   className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-[#f9e8d2] px-5 py-2.5 text-sm font-bold text-[#314839] transition hover:bg-white sm:self-auto"
                 >
-                  Enter the environment <ArrowRight className="h-4 w-4" />
+                  {selected.slug === "storefront" ? "Try the storefront" : "Open sample"}
                 </Link>
               </div>
             </div>
@@ -172,6 +173,7 @@ export function DemoLibrary() {
                   </div>
                 ))}
               </div>
+              <p className="mt-3 text-xs leading-5 text-[#314839]/75">Sample figures, not customer results. The environment demonstrates a starting point; payments, integrations and launch requirements need scope review.</p>
 
               <div className="mt-8">
                 <p className="text-sm font-bold">Included views</p>

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { DemoLibrary } from "@/components/marketing/demo-library";
 
 export const metadata: Metadata = {
@@ -23,7 +22,7 @@ export default function DemosPage() {
             </h2>
           </div>
           <Link href="/contact" className="inline-flex items-center gap-2 rounded-full bg-[#f9e8d2] px-6 py-3 text-sm font-bold text-[#314839] transition hover:bg-white">
-            Schedule a demo <ArrowRight className="h-4 w-4" />
+            Discuss your workflow
           </Link>
         </div>
       </section>
