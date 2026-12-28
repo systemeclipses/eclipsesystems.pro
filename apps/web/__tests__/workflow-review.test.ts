@@ -24,7 +24,12 @@ describe("local workflow planning brief", () => {
       const brief = buildWorkflowBrief({ ...complete, workflow, repeats: "67", minutes: "8" }); expect(brief.ok).toBe(true);
       if (!brief.ok) continue;
       const url = new URL(brief.href, "https://www.eclipsesystems.pro");
-      expect(url.searchParams.get("utm_content")).toBe("workflow_review");
+      if (workflow === "hours") {
+        expect(url.searchParams.get("utm_source")).toBe("eclipsesystems");
+        expect(url.searchParams.get("utm_content")).toBe("workflow_review");
+      } else {
+        expect([...url.searchParams.keys()].some(key => key.startsWith("utm_"))).toBe(false);
+      }
       expect(url.pathname).toBe("/contact"); expect(url.hostname).toBe(workflow === "hours" ? "clockeclipse.com" : "www.eclipsesystems.pro");
       for (const key of ["workflow", "method", "gap", "repeats", "minutes", "brief"]) expect(url.searchParams.has(key)).toBe(false);
       expect(url.searchParams.get("demo")).toBe(workflow === "orders" ? "storefront" : null);
