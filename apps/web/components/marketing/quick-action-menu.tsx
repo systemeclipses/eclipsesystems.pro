@@ -15,7 +15,8 @@ import {
   Sparkles,
   X
 } from "lucide-react";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
+import { canRecoverInquiry, inquiryCopy } from "@/lib/inquiry-recovery";
 import { InstagramMark, LinkedInMark } from "@/components/marketing/social-icons";
 
 type View = "menu" | "schedule" | "faqs" | "contact";
@@ -42,7 +43,7 @@ const faqs = [
 
 const viewCopy: Record<View, { title: string; subtitle: string }> = {
   menu: { title: "How can we help?", subtitle: "Choose a next step." },
-  schedule: { title: "Schedule a demo", subtitle: "Choose a time that works." },
+  schedule: { title: "Request a demo", subtitle: "Suggest a time. We’ll confirm availability." },
   faqs: { title: "Quick answers", subtitle: "The things people ask first." },
   contact: { title: "Contact Eclipse", subtitle: "Reach the right place." }
 };
@@ -77,6 +78,10 @@ export function QuickActionMenu() {
   const [selectedDate, setSelectedDate] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
+  const [timeZone, setTimeZone] = useState("");
+  const [recovery, setRecovery] = useState<string | null>(null);
+  const [copyStatus, setCopyStatus] = useState("");
+  useEffect(() => { setTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone); }, []);
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -89,6 +94,8 @@ export function QuickActionMenu() {
     setView("menu");
     setStatus("idle");
     setMessage("");
+    setRecovery(null);
+    setCopyStatus("");
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -103,37 +110,46 @@ export function QuickActionMenu() {
 
     setStatus("submitting");
     setMessage("");
+    setRecovery(null);
+    setCopyStatus("");
     const company = String(data.get("company") ?? "").trim();
-    const preferredTime = "Preferred demo time: " + selectedDate + " at " + String(data.get("time"));
-
-    const response = await fetch("/api/schedule-demo", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        name: data.get("name"),
-        email: data.get("email"),
-        businessName: company || "Not provided",
-        employeeCount: 1,
-        needs: preferredTime + (company ? "\nCompany: " + company : "")
-      })
-    });
-
-    const payload = (await response.json().catch(() => null)) as { error?: string } | null;
-
-    if (!response.ok) {
+    const email = String(data.get("email") ?? "").trim();
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const needs = `Preferred demo time: ${selectedDate} at ${String(data.get("time"))} (${zone}). Availability not confirmed.`;
+    const copy = inquiryCopy({ name: String(data.get("name") ?? ""), email,
+      business: company || "Not provided", employees: "", needs });
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 30000);
+    try {
+      const response = await fetch("/api/schedule-demo", {
+        method: "POST", signal: controller.signal,
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ name: data.get("name"), email,
+          businessName: company || "Not provided", needs })
+      });
+      const payload = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      if (!response.ok || payload?.ok !== true) {
+        setStatus("error");
+        if (canRecoverInquiry(response.status, email, company)) setRecovery(copy);
+        setMessage(payload?.error ?? "We could not confirm your request. Please try again.");
+        return;
+      }
+      setStatus("success");
+      document.dispatchEvent(new Event("eclipse-systems:lead-confirmed"));
+      setMessage("Request received. We will follow up to confirm availability.");
+    } catch {
       setStatus("error");
-      setMessage(payload?.error ?? "We could not send the request. Please try again.");
-      return;
+      if (canRecoverInquiry(null, email, company)) setRecovery(copy);
+      setMessage("We could not confirm your request. Check your connection and try again.");
+    } finally {
+      window.clearTimeout(timer);
     }
-
-    setStatus("success");
-    setMessage("We will email you to confirm the time.");
   }
 
   return (
     <div className="fixed bottom-5 right-5 z-[70] flex flex-col items-end gap-3">
       {open ? (
-        <div className="w-[min(calc(100vw-2.5rem),24rem)] rounded-[1.25rem] border border-[#d8d0c1] bg-[#fbfaf6] p-3 text-[#172219] shadow-2xl shadow-black/20">
+        <div className="w-[min(calc(100vw-2.5rem),24rem)] rounded-[1.25rem] border border-[#d8d0c1] bg-[#fbfaf6] p-3 text-[#172219] max-h-[calc(100dvh-7rem)] overflow-y-auto shadow-2xl shadow-black/20">
           <div className="flex items-center justify-between gap-3 border-b border-[#d8d0c1] px-2 pb-3">
             <div className="flex items-center gap-3">
               {view !== "menu" ? (
@@ -144,6 +160,7 @@ export function QuickActionMenu() {
                     setView("menu");
                     setStatus("idle");
                     setMessage("");
+                    setRecovery(null); setCopyStatus("");
                   }}
                   className="grid h-9 w-9 place-items-center rounded-full bg-[#314839] text-[#f9e8d2] transition hover:bg-[#172219]"
                 >
@@ -180,8 +197,8 @@ export function QuickActionMenu() {
                   <MessageSquareText className="h-5 w-5" />
                 </span>
                 <span>
-                  <span className="block text-sm font-bold">Schedule a demo</span>
-                  <span className="mt-1 block text-xs font-semibold leading-5 text-[#314839]/64">Pick a time without leaving this page.</span>
+                  <span className="block text-sm font-bold">Request a demo</span>
+                  <span className="mt-1 block text-xs font-semibold leading-5 text-[#314839]/64">Suggest a time; we’ll confirm availability.</span>
                 </span>
               </button>
 
@@ -261,7 +278,7 @@ export function QuickActionMenu() {
                 </a>
               </div>
               <button type="button" onClick={() => setView("schedule")} className="flex h-11 items-center justify-center gap-2 rounded-full bg-[#b4c292] text-sm font-bold text-[#172219] transition hover:bg-[#c5d2a4]">
-                <CalendarDays className="h-4 w-4" /> Schedule a demo
+                <CalendarDays className="h-4 w-4" /> Request a demo
               </button>
             </div>
           ) : status === "success" ? (
@@ -278,7 +295,7 @@ export function QuickActionMenu() {
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="pt-3">
+            <form onSubmit={handleSubmit} onInput={() => { setRecovery(null); setCopyStatus(""); }} className="pt-3">
               <div className="rounded-[1rem] bg-[#eef1e5] p-3">
                 <div className="flex items-center justify-between px-1">
                   <button
@@ -318,7 +335,8 @@ export function QuickActionMenu() {
                         type="button"
                         disabled={disabled}
                         aria-pressed={selected}
-                        onClick={() => setSelectedDate(key)}
+                        aria-label={day.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })}
+                        onClick={() => { setSelectedDate(key); setRecovery(null); setCopyStatus(""); }}
                         className={selected
                           ? "grid h-8 place-items-center rounded-full bg-[#314839] text-xs font-bold text-[#f9e8d2]"
                           : "grid h-8 place-items-center rounded-full text-xs font-bold transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-25"}
@@ -330,16 +348,28 @@ export function QuickActionMenu() {
                 </div>
               </div>
 
+              <p className="mt-3 text-xs leading-5 text-[#314839]">{timeZone ? `Times are in ${timeZone}. ` : ""}These are suggested times, not live calendar availability.</p>
               <div className="mt-3 grid grid-cols-2 gap-2">
-                <input name="name" required autoComplete="name" placeholder="Your name" className="h-10 rounded-lg border border-[#d8d0c1] bg-white px-3 text-sm outline-none focus:border-[#314839]" />
-                <input name="email" type="email" required autoComplete="email" placeholder="Email" className="h-10 rounded-lg border border-[#d8d0c1] bg-white px-3 text-sm outline-none focus:border-[#314839]" />
-                <input name="company" autoComplete="organization" placeholder="Company (optional)" className="h-10 rounded-lg border border-[#d8d0c1] bg-white px-3 text-sm outline-none focus:border-[#314839]" />
+                <input name="name" aria-label="Your name" maxLength={160} required autoComplete="name" placeholder="Your name" className="h-10 rounded-lg border border-[#d8d0c1] bg-white px-3 text-sm outline-none focus:border-[#314839]" />
+                <input name="email" aria-label="Email" maxLength={254} type="email" required autoComplete="email" placeholder="Email" className="h-10 rounded-lg border border-[#d8d0c1] bg-white px-3 text-sm outline-none focus:border-[#314839]" />
+                <input name="company" aria-label="Company (optional)" maxLength={200} autoComplete="organization" placeholder="Company (optional)" className="h-10 rounded-lg border border-[#d8d0c1] bg-white px-3 text-sm outline-none focus:border-[#314839]" />
                 <select name="time" aria-label="Preferred time" className="h-10 rounded-lg border border-[#d8d0c1] bg-white px-3 text-sm outline-none focus:border-[#314839]">
                   {timeOptions.map((time) => <option key={time}>{time}</option>)}
                 </select>
               </div>
 
-              {message ? <p className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-xs font-semibold text-red-700">{message}</p> : null}
+              {message ? <p role="alert" className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-xs font-semibold text-red-700">{message}</p> : null}
+
+              {recovery ? <aside aria-label="Keep your demo request" className="mt-3 grid gap-2 rounded-lg border border-[#b4c292] bg-[#eef1e5] p-3 text-xs leading-5">
+                <p>Delivery hasn’t been confirmed. Keep a copy of your request.</p>
+                <button type="button" className="rounded-lg bg-[#314839] px-3 py-2 font-bold text-white" onClick={async () => {
+                  try { await navigator.clipboard.writeText(recovery); setCopyStatus("Request copied. Paste it into your email."); }
+                  catch { setCopyStatus("Open your request below to select and copy it."); }
+                }}>Copy request</button>
+                <a href="mailto:info@eclipsesystems.pro" className="rounded-lg border border-[#b4c292] bg-white px-3 py-2 text-center font-bold">Email Eclipse</a>
+                <p role="status">{copyStatus}</p>
+                <details><summary className="cursor-pointer font-bold">View your request</summary><textarea readOnly aria-label="Demo request to copy" rows={6} value={recovery} className="mt-2 w-full rounded-lg border bg-white p-2" /></details>
+              </aside> : null}
 
               <button
                 type="submit"
