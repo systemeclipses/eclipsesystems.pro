@@ -15,16 +15,16 @@ export const metadata: Metadata = {
 
 const engagementOptions = [
   {
-    title: "Proven Package",
-    label: "Fastest path",
+    title: "Existing Package",
+    label: "Existing foundation",
     icon: PackageCheck,
     summary: "Use an existing Eclipse system as-is when the workflow already matches what your team needs.",
     bestFor: "Teams that need a practical system quickly and do not need heavy process changes.",
-    includes: ["Existing production-grade module", "Standard setup and configuration", "Basic launch support", "Clear upgrade path if customization is needed"]
+    includes: ["Existing Eclipse foundation", "Standard setup and configuration", "Basic launch support", "Clear upgrade path if customization is needed"]
   },
   {
     title: "Customized Package",
-    label: "Most common",
+    label: "Adapted to your workflow",
     icon: Settings2,
     summary: "Start with working software, then adapt the screens, rules, roles, data, and integrations around your business.",
     bestFor: "Operations teams that like the starting point but need the system to match their real workflow.",
@@ -71,12 +71,12 @@ export default function PricingPage() {
       <PublicPageHero
         height="medium"
         eyebrow=""
-        title={"Start Proven. Customize\u00A0What\u00A0Matters."}
+        title={"Start with what works. Customize the fit."}
         titleTopClassName="mt-8"
         description="Use an existing Eclipse system, adapt a working foundation, or commission a bespoke build. We price after understanding the workflow, reuse opportunities, integrations, and launch path."
         image="/media/generated/heroes/engagements.jpg"
         imageAlt="Connected Eclipse commerce and operations modules"
-        points={["Proven packages", "Custom adaptations", "Bespoke systems"]}
+        points={["Existing packages", "Custom adaptations", "Bespoke systems"]}
       />
 
       <section className="mx-auto max-w-[100rem] px-5 py-16 md:py-24">
