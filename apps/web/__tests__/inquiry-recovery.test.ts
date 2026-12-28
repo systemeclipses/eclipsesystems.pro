@@ -2,6 +2,12 @@ import { describe, expect, it } from "vitest";
 import { canRecoverInquiry, inquiryCopy } from "../lib/inquiry-recovery";
 
 describe("unconfirmed inquiry recovery", () => {
+  it("retains only a known, buyer-selected source in the recovery copy", () => {
+    const fields = {name:"Example", email:"buyer@example.test", business:"Example", employees:"", needs:"Review a handoff"};
+    expect(inquiryCopy({...fields,discoverySource:"introduction"})).toContain("How I found Eclipse: Personal introduction");
+    expect(inquiryCopy({...fields,discoverySource:"someone@example.test"})).not.toContain("someone@example.test");
+    expect(inquiryCopy(fields)).not.toContain("How I found Eclipse");
+  });
   it.each([null, 200, 502, 503, 504])("keeps a local copy available after unconfirmed delivery (%s)", status => {
     expect(canRecoverInquiry(status, "buyer@example.test", "Example Company")).toBe(true);
   });

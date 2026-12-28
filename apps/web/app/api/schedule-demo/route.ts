@@ -1,6 +1,7 @@
 import {assertContactPermitted,isPermanentlyExcludedContact} from '@/lib/contact-exclusions';
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { inquirySources, inquirySourceLabel } from "@/lib/inquiry-source";
 
 export const runtime = "nodejs";
 
@@ -12,7 +13,11 @@ const demoRequestSchema = z.object({
     value => value == null || (typeof value === "string" && !value.trim()) ? undefined : value,
     z.coerce.number().int().min(1).max(100000).optional()
   ),
-  needs: z.string().trim().min(1).max(5000)
+  needs: z.string().trim().min(1).max(5000),
+  discoverySource: z.preprocess(
+    value => value == null || value === "" ? undefined : value,
+    z.enum(inquirySources).optional()
+  )
 });
 
 const defaultNotificationRecipients = [
@@ -53,6 +58,7 @@ async function sendBookingNotification(data: z.infer<typeof demoRequestSchema>, 
         `Email: ${data.email}`,
         `Business: ${data.businessName}`,
         `Employee count: ${data.employeeCount ?? "Not provided"}`,
+        ...(data.discoverySource ? [`How they found Eclipse (self-reported): ${inquirySourceLabel(data.discoverySource)}`] : []),
         "",
         "Request details:",
         data.needs

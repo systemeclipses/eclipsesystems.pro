@@ -4,6 +4,25 @@ const message={name:'Test Person',email:'test@example.com',businessName:'Example
 const request=(input: Record<string, unknown>=message)=>new Request('https://www.eclipsesystems.pro/api/schedule-demo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(input)});
 afterEach(()=>{vi.unstubAllEnvs();vi.unstubAllGlobals();});
 describe('demo inquiry delivery',()=>{
+ it.each(['search','instagram','linkedin','facebook','introduction','email','other'])('includes an allowed self-reported source without adding the buyer as a recipient: %s',async discoverySource=>{
+  vi.stubEnv('RESEND_API_KEY','synthetic-key');vi.stubEnv('DEMO_REQUEST_WEBHOOK_URL','');
+  const send=vi.fn<typeof fetch>(async()=>new Response('{}',{status:200}));vi.stubGlobal('fetch',send);
+  expect((await POST(request({...message,discoverySource}))).status).toBe(200);
+  const payload=JSON.parse(String(send.mock.calls[0]?.[1]?.body));
+  expect(payload.text).toContain('How they found Eclipse (self-reported):');
+  expect(payload.to).not.toContain(message.email);
+ });
+ it.each([undefined,null,''])('keeps discovery source optional for existing callers: %s',async discoverySource=>{
+  vi.stubEnv('RESEND_API_KEY','synthetic-key');vi.stubEnv('DEMO_REQUEST_WEBHOOK_URL','');
+  const send=vi.fn<typeof fetch>(async()=>new Response('{}',{status:200}));vi.stubGlobal('fetch',send);
+  expect((await POST(request({...message,discoverySource}))).status).toBe(200);
+  expect(JSON.parse(String(send.mock.calls[0]?.[1]?.body)).text).not.toContain('How they found Eclipse');
+ });
+ it.each(['someone@example.test','unknown-source',42,{}])('rejects arbitrary source content before delivery: %s',async discoverySource=>{
+  const send=vi.fn<typeof fetch>();vi.stubGlobal('fetch',send);
+  expect((await POST(request({...message,discoverySource}))).status).toBe(400);
+  expect(send).not.toHaveBeenCalled();
+ });
  it.each([undefined, null, '', '   '])('accepts a Systems project inquiry without headcount: %s', async employeeCount=>{
   vi.stubEnv('RESEND_API_KEY','synthetic-key');vi.stubEnv('DEMO_REQUEST_WEBHOOK_URL','');
   const send=vi.fn<typeof fetch>(async()=>new Response('{}',{status:200}));vi.stubGlobal('fetch',send);

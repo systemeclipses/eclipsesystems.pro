@@ -5,6 +5,7 @@ import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { canRecoverInquiry, inquiryCopy } from "@/lib/inquiry-recovery";
+import { inquirySources, inquirySourceLabels } from "@/lib/inquiry-source";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -45,6 +46,7 @@ export function ScheduleDemoForm({
       name: String(data.get("name") ?? ""), email: String(data.get("email") ?? ""),
       business: String(data.get("businessName") ?? ""), employees: String(data.get("employeeCount") ?? ""),
       needs: String(data.get("needs") ?? ""), demo: selectedDemoLabel,
+      discoverySource: String(data.get("discoverySource") ?? ""),
     });
 
     const controller = new AbortController(),
@@ -59,6 +61,7 @@ export function ScheduleDemoForm({
           email: data.get("email"),
           businessName: data.get("businessName"),
           employeeCount: data.get("employeeCount"),
+          discoverySource: data.get("discoverySource"),
           needs: selectedDemoLabel
             ? `Demo interest: ${selectedDemoLabel}\n\n${data.get("needs")}`
             : data.get("needs"),
@@ -171,6 +174,14 @@ export function ScheduleDemoForm({
           className="min-h-48 rounded-md border border-border bg-white px-3 py-3 font-normal outline-none focus:border-primary"
           placeholder="Tell us what you want the software to handle, what tools you use now, and where the current process breaks."
         />
+      </label>
+
+      <label className="grid gap-2 text-sm font-semibold">
+        <span>How did you find Eclipse? <span className="ml-1 text-xs font-normal text-muted-foreground">Optional</span></span>
+        <select name="discoverySource" defaultValue="" className="h-11 rounded-md border border-border bg-white px-3 font-normal outline-none focus:border-primary">
+          <option value="">Choose if you’d like</option>
+          {inquirySources.map(source => <option key={source} value={source}>{inquirySourceLabels[source]}</option>)}
+        </select>
       </label>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
