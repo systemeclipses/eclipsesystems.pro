@@ -23,6 +23,7 @@ const resourceLinks = [
 ] as const;
 
 const companyLinks = [
+  ["About Eclipse", "/about"],
   ["Contact", "/contact"],
   ["Locations", "/locations"],
   ["Build or buy", "/vs"]

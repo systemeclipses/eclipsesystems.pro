@@ -9,7 +9,7 @@ type BuildNote = {
 
 export function StorefrontBuildNote({ post }: { post: BuildNote }) {
   return (
-    <main className="min-h-screen bg-white text-[#233d31]">
+    <main className="min-h-screen bg-white text-[#233d31]" style={{ backgroundColor: "#fff" }}>
       <article>
         <header className="mx-auto grid max-w-[100rem] items-center gap-10 px-5 pb-14 pt-36 md:grid-cols-[1.2fr_0.8fr] md:gap-16 md:px-10 md:pb-20 md:pt-44">
           <div>

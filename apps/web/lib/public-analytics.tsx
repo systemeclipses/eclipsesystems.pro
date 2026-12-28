@@ -13,7 +13,7 @@ const consentKey = "eclipse-systems-analytics-consent";
 const privatePath = (path: string) =>
   !(
     path === "/" ||
-    /^\/(contact|schedule-demo|blog|features|industries|locations|pricing|plans|vs|alternatives|glossary|utbms|webinars|help-center|developer-documentation|invoice-template|demos|workflow-review)(\/|$)/.test(
+    /^\/(about|contact|schedule-demo|blog|features|industries|locations|pricing|plans|vs|alternatives|glossary|utbms|webinars|help-center|developer-documentation|invoice-template|demos|workflow-review)(\/|$)/.test(
       path,
     )
   );
