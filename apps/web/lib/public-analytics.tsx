@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { storefrontDemoOpen } from "./storefront-demo-analytics";
 import "./public-analytics.css";
 declare global {
   interface Window {
@@ -106,6 +107,12 @@ export function PublicAnalytics({ measurementId }: { measurementId: string }) {
       ) {
         try {
           const target = new URL(element.href);
+          if (storefrontDemoOpen(path, window.location.origin, element.href, element.dataset.growthDemo)) {
+            window.gtag?.("event", "storefront_demo_open", {
+              product: "custom-software", destination: "/shop",
+              page_path: path, page_location: location.href, transport_type: "beacon",
+            });
+          }
           if (target.hostname === "clockeclipse.com") {
             window.gtag?.("event", "timekeeping_referral", {
               product: "timekeeping", destination: target.pathname,
