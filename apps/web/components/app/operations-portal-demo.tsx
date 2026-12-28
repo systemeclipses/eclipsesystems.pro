@@ -39,6 +39,7 @@ import {
 } from "lucide-react";
 import { portalBrand } from "@/lib/portal-brand";
 import { demoDayDistance } from "@/lib/demo-calendar";
+import { DemoContextNote } from "@/components/app/demo-context-note";
 import { portalDemoReferenceDay } from "@/lib/operations-portal-data";
 import { applyEclipseTheme, getStoredThemePreference, playEclipseTransition, resolveThemePreference, saveAccountThemePreference, type ThemePreference } from "@/components/app/theme-toggle";
 import { type CourseCatalogItem, type PortalMessage, type PortalRole, type PortalViewer, type StaffShift, type StaffTimeEntry, type TicketCategory, type TrainingAssignment } from "@/lib/operations-portal-data";
@@ -389,6 +390,7 @@ export function OperationsPortalDemo({ surface, ticketSlug: routeTicketSlug }: D
       </aside>
 
       <main className="md:pl-64">
+        <DemoContextNote packageHref={surface === "client" ? "/plans/client-portal" : "/plans/operations-hub"} />
         <div className={isClient ? "px-4 py-4 md:px-7 md:py-6 xl:px-10" : "px-4 py-5 md:px-8 md:py-8 xl:px-10"}>
           {onDashboard ? (
             isClient ? (

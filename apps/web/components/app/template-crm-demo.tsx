@@ -39,6 +39,7 @@ import {
 } from "lucide-react";
 import { demoConfig, pipelineStages, type Activity, type Deal, type DealStage, type Product } from "@/lib/crm-demo-data";
 import { dealValue, getCompany, getContact, getOwner, isLastMonth, isThisMonth, stageProbability, useCrmStore, type ViewKey } from "@/lib/crm-demo-store";
+import { DemoContextNote } from "@/components/app/demo-context-note";
 
 const stageColors: Record<DealStage, string> = {
   "New Lead": "#a5b07a",
@@ -149,6 +150,7 @@ export function TemplateCrmDemo({ initialView = "dashboard" }: { initialView?: V
         </aside>
 
         <section className="min-w-0">
+          <DemoContextNote packageHref="/plans/crm-sales-pipeline" />
           <header className="sticky top-0 z-30 border-b border-border bg-panel/95 px-4 py-3 backdrop-blur lg:px-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
