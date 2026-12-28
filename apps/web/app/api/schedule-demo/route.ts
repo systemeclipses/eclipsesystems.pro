@@ -8,7 +8,10 @@ const demoRequestSchema = z.object({
   name: z.string().trim().min(1).max(160),
   email: z.string().trim().email().max(254),
   businessName: z.string().trim().min(1).max(200),
-  employeeCount: z.coerce.number().int().min(1).max(100000),
+  employeeCount: z.preprocess(
+    value => value == null || (typeof value === "string" && !value.trim()) ? undefined : value,
+    z.coerce.number().int().min(1).max(100000).optional()
+  ),
   needs: z.string().trim().min(1).max(5000)
 });
 
@@ -49,7 +52,7 @@ async function sendBookingNotification(data: z.infer<typeof demoRequestSchema>, 
         `Name: ${data.name}`,
         `Email: ${data.email}`,
         `Business: ${data.businessName}`,
-        `Employee count: ${data.employeeCount}`,
+        `Employee count: ${data.employeeCount ?? "Not provided"}`,
         "",
         "Request details:",
         data.needs
@@ -73,7 +76,7 @@ export async function POST(request: Request) {
   const parsed = demoRequestSchema.safeParse(body);
   const timekeeping = body?.source === "eclipse-timekeeping/contact";
 
-  if (!parsed.success) {
+  if (!parsed.success || (timekeeping && parsed.data.employeeCount === undefined)) {
     return NextResponse.json({ error: "Please complete every field before scheduling a demo." }, { status: 400 });
   }
 

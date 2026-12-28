@@ -1,9 +1,10 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { canRecoverInquiry, inquiryCopy } from "@/lib/inquiry-recovery";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -27,6 +28,8 @@ export function ScheduleDemoForm({
 }) {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
+  const [recovery, setRecovery] = useState<string | null>(null);
+  const [copyStatus, setCopyStatus] = useState("");
   const selectedDemoLabel = demoLabels[selectedDemo] ?? "";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -36,6 +39,13 @@ export function ScheduleDemoForm({
 
     setStatus("submitting");
     setMessage("");
+    setRecovery(null);
+    setCopyStatus("");
+    const copy = inquiryCopy({
+      name: String(data.get("name") ?? ""), email: String(data.get("email") ?? ""),
+      business: String(data.get("businessName") ?? ""), employees: String(data.get("employeeCount") ?? ""),
+      needs: String(data.get("needs") ?? ""), demo: selectedDemoLabel,
+    });
 
     const controller = new AbortController(),
       timer = window.setTimeout(() => controller.abort(), 30000);
@@ -62,6 +72,7 @@ export function ScheduleDemoForm({
 
       if (!response.ok || payload?.ok !== true) {
         setStatus("error");
+        if (canRecoverInquiry(response.status, String(data.get("email") ?? ""), String(data.get("businessName") ?? ""))) setRecovery(copy);
         setMessage(
           payload?.error ?? "We could not send the request. Please try again.",
         );
@@ -76,6 +87,7 @@ export function ScheduleDemoForm({
       );
     } catch {
       setStatus("error");
+      if (canRecoverInquiry(null, String(data.get("email") ?? ""), String(data.get("businessName") ?? ""))) setRecovery(copy);
       setMessage(
         "We could not confirm your request. Check your connection and try again.",
       );
@@ -87,6 +99,7 @@ export function ScheduleDemoForm({
   return (
     <form
       onSubmit={handleSubmit}
+      onInput={() => { if (recovery) { setRecovery(null); setCopyStatus(""); } }}
       className={cn(
         "grid gap-5 rounded-[2rem] border border-[#d8d0c1] bg-[#fbfaf6] p-6 shadow-2xl shadow-[#172219]/10 md:p-8",
         className,
@@ -100,7 +113,7 @@ export function ScheduleDemoForm({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-2 text-sm font-semibold">
-          Your name *
+          Your name
           <input
             name="name"
             maxLength={160}
@@ -111,7 +124,7 @@ export function ScheduleDemoForm({
           />
         </label>
         <label className="grid gap-2 text-sm font-semibold">
-          Email address *
+          Email address
           <input
             name="email"
             maxLength={254}
@@ -126,7 +139,7 @@ export function ScheduleDemoForm({
 
       <div className="grid gap-4 sm:grid-cols-[1fr_0.6fr]">
         <label className="grid gap-2 text-sm font-semibold">
-          Business name *
+          Business name
           <input
             name="businessName"
             maxLength={200}
@@ -137,13 +150,12 @@ export function ScheduleDemoForm({
           />
         </label>
         <label className="grid gap-2 text-sm font-semibold">
-          Employee count *
+          <span>Employee count <span className="ml-1 text-xs font-normal text-muted-foreground">Optional</span></span>
           <input
             name="employeeCount"
             max={100000}
             type="number"
             min="1"
-            required
             className="h-11 rounded-md border border-border bg-white px-3 font-normal outline-none focus:border-primary"
             placeholder="25"
           />
@@ -151,7 +163,7 @@ export function ScheduleDemoForm({
       </div>
 
       <label className="grid gap-2 text-sm font-semibold">
-        What are you looking for? *
+        What are you looking for?
         <textarea
           name="needs"
           maxLength={5000}
@@ -171,9 +183,7 @@ export function ScheduleDemoForm({
           {status === "submitting" ? "Sending..." : submitLabel}
           {status === "success" ? (
             <Check className="h-4 w-4" />
-          ) : (
-            <ArrowRight className="h-4 w-4" />
-          )}
+          ) : null}
         </Button>
       </div>
 
@@ -184,6 +194,21 @@ export function ScheduleDemoForm({
         >
           {message}
         </p>
+      ) : null}
+      {recovery ? (
+        <aside className="grid gap-3 rounded-xl border border-[#cbd8c3] bg-[#eef3e8] p-4" aria-label="Keep your inquiry">
+          <h3 className="font-semibold text-[#233d31]">Keep your inquiry.</h3>
+          <p className="text-sm leading-6 text-[#52665a]">Delivery hasn’t been confirmed. Copy your details, then send them to the Eclipse team from your email app.</p>
+          <div className="flex flex-wrap gap-3">
+            <button type="button" className="rounded-lg bg-[#233d31] px-4 py-3 text-sm font-semibold text-white" onClick={async () => {
+              try { await navigator.clipboard.writeText(recovery); setCopyStatus("Inquiry copied. Paste it into your email."); }
+              catch { setCopyStatus("Open your inquiry below, then select and copy the text."); }
+            }}>Copy inquiry</button>
+            <a href="mailto:info@eclipsesystems.pro" className="rounded-lg border border-[#b4c292] bg-white px-4 py-3 text-sm font-semibold text-[#233d31]">Email Eclipse</a>
+          </div>
+          <p role="status" className="text-sm text-[#52665a]">{copyStatus}</p>
+          <details><summary className="cursor-pointer text-sm font-semibold">View your inquiry</summary><textarea readOnly aria-label="Inquiry to copy" rows={8} value={recovery} className="mt-3 w-full rounded-lg border border-[#cbd8c3] bg-white p-3 text-sm" /></details>
+        </aside>
       ) : null}
     </form>
   );
