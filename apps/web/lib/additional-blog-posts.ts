@@ -1,4 +1,45 @@
 export const additionalBlogPosts = [
+{
+  "slug": "storefront-outfit-to-bag",
+  "title": "From the look to the bag.",
+  "category": "Build notes",
+  "description": "Inside Eclipse’s own storefront demo: a moving outfit carousel, clear size choices and a bag that keeps the selected pieces together.",
+  "image": "/media/build-notes/outfit-carousel-dec28.png",
+  "imageAlt": "Actual Eclipse storefront demo screenshot showing men’s, women’s and children’s looks in one carousel, a search field and an empty bag.",
+  "date": "Dec 28, 2026",
+  "publishedAt": "2026-12-28",
+  "readTime": "3 min read",
+  "sections": [
+    {
+      "heading": "Our demonstration, not a client result",
+      "paragraphs": [
+        "We built this storefront to make a shopping flow tangible: browse a complete look, choose sizes, add its pieces and review the bag. The home carousel combines men’s, women’s and children’s outfits. Collection pages keep the same motion while changing the outfits and colors.",
+        "This is Eclipse’s own demonstration with an illustrative catalog and demo checkout. It is not a commissioned client project. Retail brands in the sample catalog do not represent client or partner relationships, and the demo collects no real payment."
+      ]
+    },
+    {
+      "heading": "Make the piece match the look",
+      "paragraphs": [
+        "A moving carousel is only useful if the shopper understands what can be selected. Each featured garment needs a clear name, an appropriate image and a size choice that belong to the same piece. The collection link also needs to follow the kind of outfit currently in view.",
+        "We checked the demo’s garment crops against the model photographs, including the shoes, then followed the selected pieces into the bag. A real catalog still needs the seller’s own product images, variant records and stock information."
+      ]
+    },
+    {
+      "heading": "Ask for the size before adding it",
+      "paragraphs": [
+        "For garments with size options, the flow asks for a selection before adding the piece. In one checked example, a sweater and jeans selected in M and sneakers selected in EU 43 reached the bag with those choices retained. The temporary sample items were removed afterward; no order or payment was created.",
+        "The bag should make the next decision clear: which pieces are present, which sizes were selected and what the displayed total means. A one-size item does not need a redundant size label. These small choices belong to the same journey as the carousel, rather than being treated as an unrelated checkout screen."
+      ]
+    },
+    {
+      "heading": "Scope the real order process separately",
+      "paragraphs": [
+        "For a real shop, start with its actual catalog, variants, stock source and fulfillment owner. Decide how unavailable sizes, quantity changes and returns should work. Confirm payment, tax, shipping and any receiving-system requirements before committing to implementation. The demo does not establish those live connections.",
+        "The smallest useful answer may be configuring an existing commerce platform. If a distinct workflow remains, use the example to agree the screens, records, exceptions and acceptance checks before reviewing scope and price. The point is to make a buyer’s choices clearer, then build only what the business needs."
+      ]
+    }
+  ]
+},
   {
   "slug": "scope-custom-software-project",
   "title": "How to scope a custom business software project",
@@ -9,7 +50,7 @@ export const additionalBlogPosts = [
   "date": "Nov 15, 2026",
   "publishedAt": "2026-11-15",
   "readTime": "3 min read",
-  "likes": 0,
+
   "sections": [
     {
       "heading": "Choose a complete task, not a list of screens",
@@ -58,7 +99,7 @@ export const additionalBlogPosts = [
     date: "Sep 23, 2026",
     publishedAt: "2026-09-23",
     readTime: "6 min read",
-    likes: 24,
+
     sections: [
       { heading: "Start with the questions clients already ask", paragraphs: ["The best portal is not a collection of every feature a business could offer. It is a clear answer to the recurring questions customers send by email: What is happening, what do you need from me, and what do I owe?", "Put project status, open requests, shared files, and billing details in one predictable place. When the portal reflects the real workflow, customers can find an answer without waiting for a team member to reconstruct it."] },
       { heading: "Make the next action unmistakable", paragraphs: ["A customer should not have to study a dashboard to understand what comes next. Highlight the one or two actions that move the relationship forward, such as approving a proposal, uploading a document, or paying an invoice.", "Use plain labels, visible due dates, and a confirmation after each action. Small design choices reduce follow-up messages and give both sides confidence that the handoff is complete."] },
@@ -75,7 +116,7 @@ export const additionalBlogPosts = [
     date: "Sep 16, 2026",
     publishedAt: "2026-09-16",
     readTime: "7 min read",
-    likes: 36,
+
     sections: [
       { heading: "A stage should describe evidence", paragraphs: ["Labels such as warm, promising, or almost ready feel intuitive but mean something different to every seller. A reliable pipeline stage is based on something that actually happened: a discovery call was completed, a decision maker was identified, or a proposal was sent.", "Observable milestones make the pipeline easier to update and much easier to review. The team can discuss what is missing instead of debating how optimistic a deal feels."] },
       { heading: "Keep the path shorter than the sales process", paragraphs: ["A pipeline does not need a separate stage for every email, meeting, and internal task. Too many stages create maintenance work without improving the forecast.", "Choose the few transitions that materially change the likelihood, value, or ownership of an opportunity. Tasks and notes can capture the smaller steps while the pipeline remains readable at a glance."] },
@@ -92,7 +133,7 @@ export const additionalBlogPosts = [
     date: "Sep 09, 2026",
     publishedAt: "2026-09-09",
     readTime: "5 min read",
-    likes: 29,
+
     sections: [
       { heading: "Confirm the details while attention is high", paragraphs: ["The moment a customer books is the best time to confirm the date, time, location, expected duration, and any preparation required. A vague confirmation forces the customer to search for details later and creates avoidable uncertainty.", "Send the confirmation through the channel the customer selected and keep the important information in the message itself. A link can provide more detail, but it should not hide the basics."] },
       { heading: "Use reminders to remove friction", paragraphs: ["A useful reminder does more than announce that an appointment exists. It tells the customer what to expect and gives them a direct way to confirm, ask a question, or choose another time.", "Time the reminder around the business’s ability to refill the opening. For many teams, an earlier reminder creates more value than several last-minute nudges."] },
@@ -109,7 +150,7 @@ export const additionalBlogPosts = [
     date: "Sep 02, 2026",
     publishedAt: "2026-09-02",
     readTime: "6 min read",
-    likes: 41,
+
     sections: [
       { heading: "Payroll hours and job hours answer different questions", paragraphs: ["Payroll needs to know how long a person worked. Job costing also needs to know where that time went. If the project, phase, or cost code is missing, total hours may be correct while the margin picture remains incomplete.", "Capture those details close to the work. A short, consistent list of codes is more likely to produce useful data than a complicated structure crews cannot confidently apply in the field."] },
       { heading: "Review changes before they become history", paragraphs: ["Unexpected labor is often a signal: site access was delayed, rework was required, or the scope changed without a formal update. A weekly review gives project leaders a chance to connect hours with what actually happened.", "The purpose is not to challenge every entry. Focus attention on unusual totals, unassigned hours, and phases that are moving faster than the estimate anticipated."] },
@@ -126,7 +167,7 @@ export const additionalBlogPosts = [
     date: "Aug 26, 2026",
     publishedAt: "2026-08-26",
     readTime: "6 min read",
-    likes: 33,
+
     sections: [
       { heading: "Decide what approval is protecting", paragraphs: ["An approval step should reduce a specific risk, such as sending an incorrect rate, billing outside the agreed scope, or presenting unclear work to a customer. When every invoice receives the same review regardless of risk, the queue grows without necessarily improving quality.", "Write down the conditions that truly need attention. Value thresholds, discounts, new billing arrangements, and manual adjustments are stronger signals than a blanket requirement to inspect everything."] },
       { heading: "Send exceptions to an owner", paragraphs: ["A shared approval inbox hides responsibility. Route each exception to the person who can resolve it and show exactly why the invoice stopped.", "The reviewer should be able to approve, return, or correct the item without starting a separate email thread. Status, comments, and the final decision then remain attached to the billing record."] },
@@ -143,7 +184,7 @@ export const additionalBlogPosts = [
     date: "Aug 19, 2026",
     publishedAt: "2026-08-19",
     readTime: "7 min read",
-    likes: 48,
+
     sections: [
       { heading: "Measure flow before volume", paragraphs: ["Revenue and completed work matter, but they mostly describe what has already happened. A useful operations dashboard also shows the flow of work: open requests, aging items, upcoming capacity, approval time, and exceptions that need an owner.", "These measures help the team decide what to do next. They reveal where work is waiting and whether today’s queue can become tomorrow’s delivery problem."] },
       { heading: "Give every metric an operating question", paragraphs: ["A dashboard earns its place when each number answers a recurring question. How much committed work is due this week? Which customer requests have no owner? How long does approval normally take? Where is scheduled capacity already tight?", "If a metric does not support a decision, move it to a deeper report. Keeping the main view focused makes changes easier to notice and conversations easier to direct."] },

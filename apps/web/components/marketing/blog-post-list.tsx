@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarDays } from "lucide-react";
-import { BlogLikeButton } from "@/components/marketing/blog-like-button";
+import { CalendarDays } from "lucide-react";
 import { additionalBlogPosts } from "@/lib/additional-blog-posts";
 import { isProductLegacyPost } from "@/lib/seo/positioning";
 
@@ -17,7 +16,7 @@ const posts = [
     image: "/media/generated/blog/weekly-time-review.png",
     imageAlt: "An operations manager reviewing a weekly timesheet in warm afternoon light",
     date: "Jun 24, 2026",
-    likes: 42
+
   },
   {
     id: "approved-time-invoices",
@@ -28,7 +27,7 @@ const posts = [
     image: "/media/generated/blog/approved-time-invoices.png",
     imageAlt: "A billing professional aligning approved time with an invoice draft",
     date: "Jun 17, 2026",
-    likes: 31
+
   },
   {
     id: "shift-swap-record",
@@ -39,7 +38,7 @@ const posts = [
     image: "/media/generated/blog/shift-swap-record.png",
     imageAlt: "A restaurant team reviewing a shift change together on a tablet",
     date: "Jun 10, 2026",
-    likes: 57
+
   },
   {
     id: "legal-time-tracking",
@@ -50,7 +49,7 @@ const posts = [
     image: "/media/generated/blog/legal-time-tracking.png",
     imageAlt: "A lawyer reviewing matter notes and time records in a quiet office",
     date: "Jun 03, 2026",
-    likes: 38
+
   }
 ] as const;
 
@@ -65,7 +64,6 @@ export function BlogPostList() {
       image: post.image,
       imageAlt: post.imageAlt,
       date: post.date,
-      likes: post.likes
     })),
     ...posts
   ].filter(post => !isProductLegacyPost(post.id));
@@ -97,12 +95,10 @@ export function BlogPostList() {
                     <CalendarDays className="h-4 w-4 text-[#879665]" />
                     {post.date}
                   </span>
-                  <BlogLikeButton postId={post.id} title={post.title} likes={post.likes} />
                 </div>
 
-                <Link href={post.href} className="inline-flex items-center gap-2 text-sm font-bold text-[#314839]">
+                <Link href={post.href} className="inline-flex min-h-11 items-center rounded-lg bg-[#233d31] px-5 py-3 text-sm font-semibold text-white hover:bg-[#314839]">
                   Read the story
-                  <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                 </Link>
               </div>
             </div>

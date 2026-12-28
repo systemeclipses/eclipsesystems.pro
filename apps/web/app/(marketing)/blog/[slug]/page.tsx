@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, CalendarDays, Clock3 } from "lucide-react";
+import { CalendarDays, Clock3 } from "lucide-react";
 import { notFound } from "next/navigation";
-import { BlogLikeButton } from "@/components/marketing/blog-like-button";
 import { additionalBlogPosts } from "@/lib/additional-blog-posts";
 import { absoluteUrl } from "@/lib/seo/content";
 import { archivedProductRobots, isProductLegacyPost } from "@/lib/seo/positioning";
+import { StorefrontBuildNote } from "@/components/marketing/storefront-build-note";
 
 const originalPosts = [
   {
@@ -19,7 +19,7 @@ const originalPosts = [
     date: "Jun 24, 2026",
     publishedAt: "2026-06-24",
     readTime: "5 min read",
-    likes: 42,
+
     sections: [
       { heading: "Friday is too late to discover Tuesday", paragraphs: ["Most time problems are not dramatic. A task is missing a client, a timer kept running through lunch, or a useful note exists only in someone’s memory. Left alone, those small gaps become Friday’s cleanup project.", "A ten-minute review in the middle of the week changes the shape of the work. People still remember what happened, managers can resolve exceptions quickly, and payroll or billing never inherits a mystery."] },
       { heading: "Review the exceptions, not every minute", paragraphs: ["A good review does not ask a manager to reread the entire week. Surface entries without descriptions, unusually long sessions, unassigned work, missed breaks, and days that look incomplete.", "The system should make the questionable items obvious and leave normal work alone. That keeps review light enough to become a habit instead of another meeting."] },
@@ -36,7 +36,7 @@ const originalPosts = [
     date: "Jun 17, 2026",
     publishedAt: "2026-06-17",
     readTime: "6 min read",
-    likes: 31,
+
     sections: [
       { heading: "A draft should not restart the review", paragraphs: ["When invoice preparation begins with raw time, the billing desk becomes the final detective. Descriptions get rewritten, rates are questioned, and missing approvals interrupt work that should already be moving toward the customer.", "Starting with approved time separates operational review from invoice presentation. The draft becomes a packaging step, not another round of reconstruction."] },
       { heading: "Approval creates a useful boundary", paragraphs: ["Before approval, the team can correct ownership, duration, matter codes, billable status, and supporting detail. After approval, those facts should remain stable unless someone intentionally reopens the record.", "That boundary gives finance a dependable source and creates a visible trail when changes are genuinely required."] },
@@ -53,7 +53,7 @@ const originalPosts = [
     date: "Jun 10, 2026",
     publishedAt: "2026-06-10",
     readTime: "4 min read",
-    likes: 57,
+
     sections: [
       { heading: "A conversation is not a schedule", paragraphs: ["Group texts are excellent at starting a shift swap and terrible at becoming the official record. Someone volunteers, another person reacts, and the manager is left deciding whether the schedule actually changed.", "The cost appears later as missed coverage, incorrect reminders, and a time clock that still expects the original employee."] },
       { heading: "Make the request explicit", paragraphs: ["A useful swap flow identifies the shift, the person requesting coverage, the proposed replacement, and the deadline for a decision. It also checks whether the replacement creates overtime, a role mismatch, or a coverage gap elsewhere.", "The manager should approve one clear request—not interpret a thread."] },
@@ -70,7 +70,7 @@ const originalPosts = [
     date: "Jun 03, 2026",
     publishedAt: "2026-06-03",
     readTime: "7 min read",
-    likes: 38,
+
     sections: [
       { heading: "Hours are only the beginning", paragraphs: ["Generic trackers are built to answer who worked and for how long. A law firm also needs to know the matter, task, activity, billing arrangement, narrative quality, and whether the entry follows a client’s outside-counsel rules.", "When those details live in spreadsheets and memory, time capture may be simple while billing remains difficult."] },
       { heading: "Watch for work around the tool", paragraphs: ["Frequent narrative rewrites, manual UTBMS coding, separate matter lists, rate spreadsheets, and repeated pre-bill corrections are signs that the system no longer represents the work.", "Another warning is delayed entry. If recording time requires too much later cleanup, attorneys naturally postpone it and accuracy declines."] },
@@ -119,6 +119,8 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     publisher: { "@type": "Organization", name: "Eclipse Systems", url: absoluteUrl("/") }
   };
 
+  if (post.slug === "storefront-outfit-to-bag") return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} /><StorefrontBuildNote post={post} /></>;
+
   return (
     <main className="min-h-screen bg-[#f5f2eb] text-[#172219]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
@@ -134,7 +136,6 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                   <div className="mt-8 flex flex-wrap items-center gap-5 text-sm font-bold text-[#314839]">
                     <span className="inline-flex items-center gap-2"><CalendarDays className="h-4 w-4 text-[#879665]" />{post.date}</span>
                     <span className="inline-flex items-center gap-2"><Clock3 className="h-4 w-4 text-[#879665]" />{post.readTime}</span>
-                    <BlogLikeButton postId={post.slug} title={post.title} likes={post.likes} />
                   </div>
                 </div>
 
@@ -154,14 +155,24 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                       <h2 id="clockeclipse-review-title" className="mt-4 font-title text-3xl leading-tight md:text-4xl">Employee timekeeping now lives at ClockEclipse.</h2>
                       <p className="mt-5 text-base leading-7">This older article is retained for existing readers and is excluded from search indexing. Eclipse Systems now focuses on custom business software. For current employee timekeeping, schedules, PTO and payroll review, visit our dedicated product site, ClockEclipse.</p>
                       <div className="mt-6 flex flex-wrap gap-3">
-                        <a href="https://clockeclipse.com/resources/payroll-close-checklist" className="inline-flex min-h-12 items-center rounded-full bg-[#314839] px-5 py-3 text-sm font-bold text-[#f9e8d2] transition hover:bg-[#172219] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#314839]">Read the payroll review guide →</a>
-                        <a href="https://clockeclipse.com/alabama/birmingham-timekeeping-software" className="inline-flex min-h-12 items-center rounded-full border border-[#314839] bg-[#fbfaf6] px-5 py-3 text-sm font-bold text-[#172219] transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#314839]">Explore ClockEclipse →</a>
+                        <a href="https://clockeclipse.com/resources/payroll-close-checklist" className="inline-flex min-h-12 items-center rounded-full bg-[#314839] px-5 py-3 text-sm font-bold text-[#f9e8d2] transition hover:bg-[#172219] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#314839]">Read the payroll review guide</a>
+                        <a href="https://clockeclipse.com/alabama/birmingham-timekeeping-software" className="inline-flex min-h-12 items-center rounded-full border border-[#314839] bg-[#fbfaf6] px-5 py-3 text-sm font-bold text-[#172219] transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#314839]">Explore ClockEclipse</a>
                       </div>
                       <p className="mt-5 text-xs text-[#314839]">Product-site guidance updated November 15, 2026. The original article publication date is unchanged.</p>
                     </aside>
                   ) : null}
+                  {!isProductLegacyPost(post.slug) ? (
+                    <aside className="mb-10 rounded-2xl border border-[#cbd8c3] bg-[#eef3e8] p-6 md:p-8">
+                      <h2 className="font-title text-3xl leading-tight md:text-4xl">Start with one real workflow.</h2>
+                      <p className="mt-4 text-base leading-7 text-[#314839]">Our short workflow review creates a brief you can keep, without signing up or submitting your answers. Check what your existing tools can do before adding another system.</p>
+                      <div className="mt-6 flex flex-wrap gap-3">
+                        <Link href="/workflow-review" className="inline-flex min-h-12 items-center rounded-lg bg-[#233d31] px-5 py-3 text-sm font-semibold text-white hover:bg-[#314839]">Review a workflow</Link>
+                        <Link href="/contact" className="inline-flex min-h-12 items-center rounded-lg border border-[#b4c292] bg-white px-5 py-3 text-sm font-semibold text-[#233d31] hover:bg-[#f5f7f2]">Talk through the task</Link>
+                      </div>
+                    </aside>
+                  ) : null}
                   <div className="border-t border-[#314839]/15 pt-8">
-                    <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-bold text-[#314839]"><ArrowLeft className="h-4 w-4" />View all blog posts</Link>
+                    <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-bold text-[#314839]">View all blog posts</Link>
                   </div>
                 </div>
               </div>
