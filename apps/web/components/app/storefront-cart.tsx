@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Minus, Plus, ShoppingBag, X } from "lucide-react";
 import { formatStoreMoney } from "@/lib/storefront-data";
-import { productHref, productImageUrl } from "@/lib/storefront-taxonomy";
+import { productHref } from "@/lib/storefront-taxonomy";
+import { StorefrontProductPhoto } from "./storefront-product-photo";
 import { selectCartTotals, useStorefrontStore } from "@/lib/storefront-store";
 import { runwayLooks } from "@/lib/storefront-runway-data";
 import styles from "./storefront-cart.module.css";
@@ -35,10 +36,9 @@ export function StorefrontCart({ onCheckout }: { onCheckout?: () => void }) {
       <div className={styles.items}>{Array.from(groups, ([name, group]) => <section key={name} className={styles.group} aria-label={name}>
         <div className={styles.groupHeading}><h2>{name}</h2><span>{group.length} {group.length === 1 ? "style" : "styles"}</span></div>
         {group.map(({ item, product }) => {
-          const piece = product.sku.startsWith("RUNWAY-") ? Number(product.sku.split("-")[2]) : null;
           const max = product.trackInventory ? product.stockQty : 99;
           return <article key={`${product.id}-${item.size ?? "one-size"}`} className={styles.item}>
-            <Link href={productHref(product)} className={styles.photo}><img src={productImageUrl(product)} alt={product.name} className={piece !== null ? styles.garmentCrop : ""} style={piece !== null ? { "--garment-y": `${[32, 73, 96][piece]}%` } as React.CSSProperties : undefined} /></Link>
+            <Link href={productHref(product)} className={styles.photo}><StorefrontProductPhoto product={product} /></Link>
             <div className={styles.details}><Link href={productHref(product)}>{product.name}</Link><p>{item.size && `Size ${item.size}`}<span>{money(product.priceCents)} each</span></p><div className={styles.quantity} role="group" aria-label={`Quantity for ${product.name}${item.size ? `, size ${item.size}` : ""}`}><button type="button" disabled={item.qty <= 1} aria-label={`Decrease ${product.name} quantity`} onClick={() => store.updateCartQty(product.id, item.qty - 1, item.size)}><Minus size={13} /></button><output aria-label={`${product.name} quantity`}>{item.qty}</output><button type="button" disabled={item.qty >= max} aria-label={`Increase ${product.name} quantity`} onClick={() => store.updateCartQty(product.id, item.qty + 1, item.size)}><Plus size={13} /></button></div></div>
             <div className={styles.lineEnd}><button type="button" aria-label={`Remove ${product.name}${item.size ? `, size ${item.size}` : ""}`} onClick={() => store.removeFromCart(product.id, item.size)}><X size={16} /></button><strong>{money(product.priceCents * item.qty)}</strong></div>
           </article>;

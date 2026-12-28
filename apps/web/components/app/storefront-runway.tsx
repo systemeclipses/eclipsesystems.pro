@@ -5,7 +5,8 @@ import { useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Plus } from "lucide-react";
 import { formatStoreMoney, type StorefrontProduct } from "@/lib/storefront-data";
-import { productHref, productImageUrl } from "@/lib/storefront-taxonomy";
+import { productHref } from "@/lib/storefront-taxonomy";
+import { StorefrontProductPhoto } from "./storefront-product-photo";
 import { useStorefrontStore } from "@/lib/storefront-store";
 import { collectionLooks, type CollectionAudience } from "@/lib/storefront-collection-looks";
 import { runwayLooks, runwaySizes } from "@/lib/storefront-runway-data";
@@ -71,8 +72,8 @@ export function StorefrontRunway({ products, audience = "mens" }: { products: St
     <div className={styles.panel}>
       <div className={styles.lookHeading}><p>{look.copy}</p></div>
       <div className={styles.pickHeading}>{kids ? "Shop the featured piece" : "Shop this look"} <span>As worn</span></div>
-      <div className={styles.products}>{picks.map((p, piece) => <article key={p.id}>
-        <Link href={productHref(p)} className={styles.thumbnail}><img src={productImageUrl(p)} alt={p.name} width={96} height={112} className={look.audience === "mens" ? styles.garmentCrop : undefined} style={look.audience === "mens" ? { "--garment-y": `${[32, 73, 96][piece]}%` } as CSSProperties : undefined} /></Link>
+      <div className={styles.products}>{picks.map(p => <article key={p.id}>
+        <Link href={productHref(p)} className={styles.thumbnail}><StorefrontProductPhoto product={p} /></Link>
         <div className={styles.productInfo}>{p.brand&&<span className={styles.brand}>{p.brand}</span>}<Link href={productHref(p)}>{p.name}</Link><p><StorefrontPrice product={p}/></p>{needsSize(p) && <select id={`runway-size-${p.id}`} aria-label={`Size for ${p.name}`} value={sizes[p.id] ?? ""} onChange={e => setSizes(s => ({ ...s, [p.id]: e.target.value }))}><option value="">Select a size</option>{(runwaySizes(p) ?? (/socks/i.test(p.name) ? ["S/M", "L/XL"] : p.category === "Youth / Kids" ? ["YXS", "YS", "YM", "YL", "YXL"] : ["XS", "S", "M", "L", "XL", "XXL"])).map(s => <option key={s}>{s}</option>)}</select>}</div>
         <button className={styles.add} type="button" aria-label={`Add ${p.name} to cart`} onClick={() => add([p])}><Plus size={18} /></button>
       </article>)}</div>
