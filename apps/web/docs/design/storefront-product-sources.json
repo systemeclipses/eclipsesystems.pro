@@ -1,0 +1,66 @@
+[
+  {
+    "sku": "BRAND-DRINKWARE-WATER-BOTTLE",
+    "product": "FreeSip Water Bottle \u2014 32 oz",
+    "color": "Out of the Blue",
+    "productPage": "https://owalalife.com/products/freesip?Color=Out+of+the+Blue&Size=32oz&Material=Stainless+Steel",
+    "imageSource": "https://cdn.shopify.com/s/files/1/0439/2537/3087/files/OW_out_of_the_blue_32oz_FreeSip_SC_4ce66cb9-4055-47ff-9c17-4469356ff655.png?v=1772222523&width=800",
+    "localImage": "/products/brands/drinkware-water-bottle.png"
+  },
+  {
+    "sku": "BRAND-DRINKWARE-INSULATED-TUMBLER",
+    "product": "Quencher H2.0 FlowState Tumbler \u2014 40 oz",
+    "color": "Blue Dream Wildflower",
+    "productPage": "https://www.stanley1913.com/products/quencher-h2-0-flowstate-tumbler-40-oz-1-18-l-bts",
+    "imageSource": "https://www.stanley1913.com/cdn/shop/files/Web_PNG_Square-TheQuencherH2.0FlowstateTumbler-40OZ-BlueDreamWildFlower-Front.png?v=1782915015&width=800",
+    "localImage": "/products/brands/drinkware-insulated-tumbler.png"
+  },
+  {
+    "sku": "BRAND-DRINKWARE-STRAW-CUP",
+    "product": "IceFlow Flip Straw Tumbler \u2014 30 oz",
+    "color": "As pictured",
+    "productPage": "https://www.stanley1913.com/products/the-iceflow-flip-straw-tumbler-30-oz",
+    "imageSource": "https://www.stanley1913.com/cdn/shop/files/Web_PNG_Square-HARO_ZEB-CZ_The_IceFlow_Flip_Straw_Tumbler_30OZ_-_Pink_Mesa_-_Front.png?v=1762181950&width=800",
+    "localImage": "/products/brands/drinkware-straw-cup.png"
+  },
+  {
+    "sku": "BRAND-DRINKWARE-TRAVEL-MUG",
+    "product": "Rambler Travel Mug \u2014 20 oz",
+    "color": "Wild Rose",
+    "productPage": "https://www.yeti.com/drinkware/coffee-tea/mugs/travel-mug.html",
+    "imageSource": "https://yeti-webmedia.imgix.net/asset/78631c55-acb0-4ea9-b48c-97d114fd2f8e/W/YETI_Rambler_Travel_Mug_20oz_Wild_Rose_Front_RB_398_B.png?bg=0fff&auto=format,compress&w=800&h=800",
+    "localImage": "/products/brands/drinkware-travel-mug.png"
+  },
+  {
+    "sku": "BRAND-WOMENS-PERFORMANCE-LEGGING",
+    "product": "High-Waist Airlift Legging",
+    "color": "Black",
+    "productPage": "https://www.aloyoga.com/products/w5561r-high-waist-airlift-legging-black",
+    "imageSource": "https://cdn.shopify.com/s/files/1/2185/2813/files/W5561R_01_b2_s1_a1_dFA26_m191_d1dfefba-ea5a-416d-93e0-b05b85234953.jpg?v=1790135113&width=800",
+    "localImage": "/products/brands/womens-performance-legging.jpg"
+  },
+  {
+    "sku": "BRAND-WOMENS-RIBBED-TANK",
+    "product": "Ribbed Prosper Tank",
+    "color": "Black",
+    "productPage": "https://www.aloyoga.com/products/w2799r-ribbed-prosper-tank-black",
+    "imageSource": "https://cdn.shopify.com/s/files/1/2185/2813/files/W2799R_01_b2_s1_a2_dSU26_m269.jpg?v=1785178540&width=800",
+    "localImage": "/products/brands/womens-ribbed-tank.jpg"
+  },
+  {
+    "sku": "BRAND-MENS-FLEECE-JOGGER",
+    "product": "Sunday Performance Jogger",
+    "color": "Black",
+    "productPage": "https://vuoriclothing.com/products/sunday-performance-jogger-black",
+    "imageSource": "https://cdn.shopify.com/s/files/1/0022/4008/6074/files/V416BLK_FA26_M_BOTTOMS_SIDE_3.png?v=1790376902&width=800",
+    "localImage": "/products/brands/mens-fleece-jogger.jpg"
+  },
+  {
+    "sku": "BRAND-WOMENS-STUDIO-JOGGER",
+    "product": "Performance Jogger",
+    "color": "Heather Grey",
+    "productPage": "https://vuoriclothing.com/products/womens-performance-jogger-heather-grey",
+    "imageSource": "https://cdn.shopify.com/s/files/1/0022/4008/6074/products/VW303HTG_SP17_W_ECOMM_BOTTOM_1970.jpg?v=1688709976&width=800",
+    "localImage": "/products/brands/womens-studio-jogger.jpg"
+  }
+]

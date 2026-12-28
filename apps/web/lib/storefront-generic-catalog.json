@@ -1,0 +1,362 @@
+[
+  {
+    "sku": "MENS-HEAVYWEIGHT-LOGO-TEE",
+    "name": "Heavyweight Tee",
+    "description": "An unbranded wardrobe essential in the cut and color shown. Choose your size for a comfortable everyday fit.",
+    "sheet": "isolated-01.png",
+    "quadrant": 0
+  },
+  {
+    "sku": "MENS-VINTAGE-WASH-HOODIE",
+    "name": "Vintage Wash Hoodie",
+    "description": "An unbranded wardrobe essential in the cut and color shown. Choose your size for a comfortable everyday fit.",
+    "sheet": "isolated-01.png",
+    "quadrant": 1
+  },
+  {
+    "sku": "MENS-TRAIL-CREWNECK",
+    "name": "Trail Crew Crewneck",
+    "description": "An unbranded wardrobe essential in the cut and color shown. Choose your size for a comfortable everyday fit.",
+    "sheet": "isolated-01.png",
+    "quadrant": 2
+  },
+  {
+    "sku": "MENS-LONG-SLEEVE-FIELD-SHIRT",
+    "name": "Long Sleeve Field Shirt",
+    "description": "An unbranded wardrobe essential in the cut and color shown. Choose your size for a comfortable everyday fit.",
+    "sheet": "isolated-01.png",
+    "quadrant": 3
+  },
+  {
+    "sku": "MENS-WORKBENCH-TANK",
+    "name": "Workbench Tank",
+    "description": "An unbranded wardrobe essential in the cut and color shown. Choose your size for a comfortable everyday fit.",
+    "sheet": "isolated-02.png",
+    "quadrant": 0
+  },
+  {
+    "sku": "MENS-FLEECE-JOGGER",
+    "name": "Fleece Jogger",
+    "description": "An everyday essential in the style and color shown.",
+    "sheet": "isolated-02.png",
+    "quadrant": 1
+  },
+  {
+    "sku": "MENS-POCKET-TEE",
+    "name": "Pocket Emblem Tee",
+    "description": "A garment-dyed pocket tee with a small emblem centered on the chest pocket.",
+    "sheet": "isolated-02.png",
+    "quadrant": 2,
+    "image": "/products/mens-pocket-tee-terracotta-left_chest_pocket.jpg"
+  },
+  {
+    "sku": "MENS-ZIP-HOODIE",
+    "name": "Full Zip Utility Hoodie",
+    "description": "An unbranded wardrobe essential in the cut and color shown. Choose your size for a comfortable everyday fit.",
+    "sheet": "isolated-02.png",
+    "quadrant": 3
+  },
+  {
+    "sku": "WOMENS-CROP-LOGO-TEE",
+    "name": "Crop Tee",
+    "description": "An unbranded wardrobe essential in the cut and color shown. Choose your size for a comfortable everyday fit.",
+    "sheet": "isolated-03.png",
+    "quadrant": 0
+  },
+  {
+    "sku": "WOMENS-VINTAGE-HOODIE",
+    "name": "Vintage Wash Hoodie",
+    "description": "An unbranded wardrobe essential in the cut and color shown. Choose your size for a comfortable everyday fit.",
+    "sheet": "isolated-03.png",
+    "quadrant": 1
+  },
+  {
+    "sku": "WOMENS-RIBBED-TANK",
+    "name": "Ribbed Studio Tank",
+    "description": "An everyday essential in the style and color shown.",
+    "sheet": "isolated-03.png",
+    "quadrant": 2
+  },
+  {
+    "sku": "WOMENS-PERFORMANCE-LEGGING",
+    "name": "Performance Legging",
+    "description": "An everyday essential in the style and color shown.",
+    "sheet": "isolated-03.png",
+    "quadrant": 3
+  },
+  {
+    "sku": "WOMENS-RELAXED-TEE",
+    "name": "Relaxed Tee",
+    "description": "An unbranded wardrobe essential in the cut and color shown. Choose your size for a comfortable everyday fit.",
+    "sheet": "isolated-04.png",
+    "quadrant": 0
+  },
+  {
+    "sku": "WOMENS-FLEECE-CREW",
+    "name": "Sunday Fleece Crew",
+    "description": "An unbranded wardrobe essential in the cut and color shown. Choose your size for a comfortable everyday fit.",
+    "sheet": "isolated-04.png",
+    "quadrant": 1
+  },
+  {
+    "sku": "WOMENS-LONG-SLEEVE",
+    "name": "Market Long Sleeve",
+    "description": "An unbranded wardrobe essential in the cut and color shown. Choose your size for a comfortable everyday fit.",
+    "sheet": "isolated-04.png",
+    "quadrant": 2
+  },
+  {
+    "sku": "WOMENS-CROPPED-HOODIE",
+    "name": "Cropped Utility Hoodie",
+    "description": "An unbranded wardrobe essential in the cut and color shown. Choose your size for a comfortable everyday fit.",
+    "sheet": "isolated-04.png",
+    "quadrant": 3
+  },
+  {
+    "sku": "YOUTH-LOGO-TEE",
+    "name": "Youth Tee",
+    "description": "An unbranded wardrobe essential in the cut and color shown. Choose your size for a comfortable everyday fit.",
+    "sheet": "isolated-05.png",
+    "quadrant": 0
+  },
+  {
+    "sku": "YOUTH-MINI-HOODIE",
+    "name": "Mini Maker Hoodie",
+    "description": "An unbranded wardrobe essential in the cut and color shown. Choose your size for a comfortable everyday fit.",
+    "sheet": "isolated-05.png",
+    "quadrant": 1
+  },
+  {
+    "sku": "YOUTH-SPROUT-TEE",
+    "name": "Sprout Badge Tee",
+    "description": "An unbranded wardrobe essential in the cut and color shown. Choose your size for a comfortable everyday fit.",
+    "sheet": "isolated-05.png",
+    "quadrant": 2
+  },
+  {
+    "sku": "YOUTH-VARSITY-HOODIE",
+    "name": "Varsity Hoodie",
+    "description": "An unbranded wardrobe essential in the cut and color shown. Choose your size for a comfortable everyday fit.",
+    "sheet": "isolated-05.png",
+    "quadrant": 3
+  },
+  {
+    "sku": "HEADWEAR-CLASSIC-SNAPBACK",
+    "name": "Embroidered Snapback",
+    "description": "A structured forest cap with a small embroidered emblem on the front panel.",
+    "sheet": "isolated-06.png",
+    "quadrant": 0,
+    "image": "/products/headwear-classic-snapback-forest-cap.jpg"
+  },
+  {
+    "sku": "HEADWEAR-DAD-CAP",
+    "name": "Everyday Dad Cap",
+    "description": "An unbranded everyday style with a comfortable fit.",
+    "sheet": "isolated-06.png",
+    "quadrant": 1
+  },
+  {
+    "sku": "HEADWEAR-TRAIL-BEANIE",
+    "name": "Trail Crew Beanie",
+    "description": "An unbranded everyday style with a comfortable fit.",
+    "sheet": "isolated-06.png",
+    "quadrant": 2
+  },
+  {
+    "sku": "HEADWEAR-ROPE-CAP",
+    "name": "Rope Detail Cap",
+    "description": "An unbranded everyday style with a comfortable fit.",
+    "sheet": "isolated-06.png",
+    "quadrant": 3
+  },
+  {
+    "sku": "HEADWEAR-WATCH-CAP",
+    "name": "Dockside Watch Cap",
+    "description": "An unbranded everyday style with a comfortable fit.",
+    "sheet": "isolated-07.png",
+    "quadrant": 0
+  },
+  {
+    "sku": "ACCESSORY-CANVAS-TOTE",
+    "name": "Market Canvas Tote",
+    "description": "A practical, unbranded accessory for everyday use.",
+    "sheet": "isolated-07.png",
+    "quadrant": 1
+  },
+  {
+    "sku": "ACCESSORY-CREW-SOCKS",
+    "name": "Crew Socks",
+    "description": "A practical, unbranded accessory for everyday use.",
+    "sheet": "isolated-07.png",
+    "quadrant": 2
+  },
+  {
+    "sku": "ACCESSORY-ENAMEL-PIN",
+    "name": "Round Enamel Pin",
+    "description": "A practical, unbranded accessory for everyday use.",
+    "sheet": "isolated-07.png",
+    "quadrant": 3
+  },
+  {
+    "sku": "ACCESSORY-LOGO-LANYARD",
+    "name": "Woven Lanyard",
+    "description": "A practical, unbranded accessory for everyday use.",
+    "sheet": "isolated-08.png",
+    "quadrant": 0
+  },
+  {
+    "sku": "ACCESSORY-CROSSBODY-POUCH",
+    "name": "Utility Crossbody Pouch",
+    "description": "A practical, unbranded accessory for everyday use.",
+    "sheet": "isolated-08.png",
+    "quadrant": 1
+  },
+  {
+    "sku": "STICKERS-HOLOGRAPHIC-PACK",
+    "name": "Holographic Shape Stickers",
+    "description": "Unbranded adhesive shapes for decorating, labeling, and everyday projects.",
+    "sheet": "isolated-08.png",
+    "quadrant": 2
+  },
+  {
+    "sku": "STICKERS-DIE-CUT-LOGO",
+    "name": "Blank Die-Cut Sticker",
+    "description": "Unbranded adhesive shapes for decorating, labeling, and everyday projects.",
+    "sheet": "isolated-08.png",
+    "quadrant": 3
+  },
+  {
+    "sku": "STICKERS-REGISTER-SINGLE",
+    "name": "Blank Vinyl Sticker",
+    "description": "Unbranded adhesive shapes for decorating, labeling, and everyday projects.",
+    "sheet": "isolated-08.png",
+    "quadrant": 3
+  },
+  {
+    "sku": "STICKERS-WINDOW-DECAL",
+    "name": "Blank Vinyl Labels",
+    "description": "Unbranded adhesive shapes for decorating, labeling, and everyday projects.",
+    "sheet": "isolated-09.png",
+    "quadrant": 2
+  },
+  {
+    "sku": "STICKERS-MINI-LABEL-PACK",
+    "name": "Mini Label Sticker Pack",
+    "description": "Unbranded adhesive shapes for decorating, labeling, and everyday projects.",
+    "sheet": "isolated-09.png",
+    "quadrant": 2
+  },
+  {
+    "sku": "STICKERS-BUMPER-DECAL",
+    "name": "Market Bumper Decal",
+    "description": "Unbranded adhesive shapes for decorating, labeling, and everyday projects.",
+    "sheet": "isolated-09.png",
+    "quadrant": 3
+  },
+  {
+    "sku": "DRINKWARE-CERAMIC-MUG",
+    "name": "Morning Mug",
+    "description": "A plain, unbranded everyday drinkware essential.",
+    "sheet": "isolated-10.png",
+    "quadrant": 0
+  },
+  {
+    "sku": "DRINKWARE-INSULATED-TUMBLER",
+    "name": "Insulated Market Tumbler",
+    "description": "An everyday essential in the style and color shown.",
+    "sheet": "isolated-10.png",
+    "quadrant": 1
+  },
+  {
+    "sku": "DRINKWARE-WATER-BOTTLE",
+    "name": "Trail Water Bottle",
+    "description": "An everyday essential in the style and color shown.",
+    "sheet": "isolated-10.png",
+    "quadrant": 2
+  },
+  {
+    "sku": "DRINKWARE-CAMP-CUP",
+    "name": "Enamel Camp Cup",
+    "description": "A white enamel cup with a black rim and a simple front emblem.",
+    "sheet": "isolated-10.png",
+    "quadrant": 3,
+    "image": "/products/drinkware-camp-cup-centered.png"
+  },
+  {
+    "sku": "DRINKWARE-STRAW-CUP",
+    "name": "Studio Straw Cup",
+    "description": "An everyday essential in the style and color shown.",
+    "sheet": "isolated-11.png",
+    "quadrant": 0
+  },
+  {
+    "sku": "PRINTS-LAUNCH-POSTER",
+    "name": "Cream Matte Poster Paper",
+    "description": "Unprinted heavyweight paper for artwork, displays, or stationery.",
+    "sheet": "isolated-11.png",
+    "quadrant": 1
+  },
+  {
+    "sku": "PRINTS-MARKET-ART",
+    "name": "Forest Art Card",
+    "description": "Unprinted heavyweight paper for artwork, displays, or stationery.",
+    "sheet": "isolated-11.png",
+    "quadrant": 2
+  },
+  {
+    "sku": "PRINTS-WINDOW-SIGN",
+    "name": "Sage Display Card",
+    "description": "Unprinted heavyweight paper for artwork, displays, or stationery.",
+    "sheet": "isolated-11.png",
+    "quadrant": 3
+  },
+  {
+    "sku": "PRINTS-ARCHIVE-POSTER",
+    "name": "Blank Matte Art Paper",
+    "description": "Unprinted heavyweight paper for artwork, displays, or stationery.",
+    "sheet": "isolated-14.png",
+    "quadrant": 3
+  },
+  {
+    "sku": "PRINTS-COUNTER-CARD",
+    "name": "Folded Counter Card",
+    "description": "Unprinted heavyweight paper for artwork, displays, or stationery.",
+    "sheet": "isolated-14.png",
+    "quadrant": 0
+  },
+  {
+    "sku": "MENS-SHOP-COACH-JACKET",
+    "name": "Coach Jacket",
+    "description": "An unbranded wardrobe essential in the cut and color shown. Choose your size for a comfortable everyday fit.",
+    "sheet": "isolated-12.png",
+    "quadrant": 1
+  },
+  {
+    "sku": "WOMENS-STUDIO-JOGGER",
+    "name": "Studio Fleece Jogger",
+    "description": "An everyday essential in the style and color shown.",
+    "sheet": "isolated-12.png",
+    "quadrant": 2
+  },
+  {
+    "sku": "HEADWEAR-FIVE-PANEL",
+    "name": "Five Panel Cap",
+    "description": "An unbranded everyday style with a comfortable fit.",
+    "sheet": "isolated-12.png",
+    "quadrant": 3
+  },
+  {
+    "sku": "ACCESSORY-PACKABLE-TOTE",
+    "name": "Packable Tote",
+    "description": "A practical, unbranded accessory for everyday use.",
+    "sheet": "isolated-13.png",
+    "quadrant": 0
+  },
+  {
+    "sku": "DRINKWARE-TRAVEL-MUG",
+    "name": "Commuter Travel Mug",
+    "description": "An everyday essential in the style and color shown.",
+    "sheet": "isolated-13.png",
+    "quadrant": 1
+  }
+]

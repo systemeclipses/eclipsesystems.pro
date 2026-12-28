@@ -1,6 +1,8 @@
 "use client";
 
+import {storefrontProductSizes} from "./storefront-product-sizes";
 import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
 import {
   formatStoreMoney,
   storefrontReceiptPdfDataUrl,
@@ -38,7 +40,12 @@ export type StorefrontState = {
   inventoryAdjustments: StorefrontInventoryAdjustment[];
   cart: StorefrontCartItem[];
   lastOrderId?: string;
-  hydrateSeed: (seed: Partial<Omit<StorefrontState, "cart" | "lastOrderId" | "hydrateSeed">>) => void;
+  savedProductIds: string[];
+  localOrderIds: string[];
+  demoProfile: { name: string; email: string; shipping: string } | null;
+  toggleSavedProduct: (productId: string) => void;
+  setDemoProfile: (profile: { name: string; email: string; shipping: string }) => void;
+  hydrateSeed: (seed: Partial<Pick<StorefrontState, "settings" | "products" | "customers" | "orders" | "orderItems" | "receipts" | "inventoryAdjustments">>) => void;
   updateSettings: (settings: Partial<Pick<StorefrontSettings, "storeName" | "currency" | "taxRate">>) => void;
   upsertProduct: (product: Partial<StorefrontProduct> & Pick<StorefrontProduct, "name" | "category" | "priceCents" | "sku">) => void;
   archiveProduct: (productId: string) => void;
@@ -98,19 +105,29 @@ function receiptFor(order: StorefrontOrder, customer: StorefrontCustomer, items:
 
 const seed = cloneSeed();
 
-export const useStorefrontStore = create<StorefrontState>((set, get) => ({
+export const useStorefrontStore = create<StorefrontState>()(persist((set, get) => ({
   ...seed,
   cart: [],
-  hydrateSeed: (nextSeed) =>
-    set((state) => ({
+  savedProductIds: [],
+  localOrderIds: [],
+  demoProfile: null,
+  toggleSavedProduct: productId => set(state => ({ savedProductIds: state.savedProductIds.includes(productId) ? state.savedProductIds.filter(id => id !== productId) : [...state.savedProductIds, productId] })),
+  setDemoProfile: demoProfile => set({ demoProfile }),
+  hydrateSeed: nextSeed => set(state => {
+    const localOrders = state.orders.filter(order => state.localOrderIds.includes(order.id));
+    const localCustomerIds = new Set(localOrders.map(order => order.customerId));
+    const merge = <T extends { id: string }>(incoming: T[], local: T[]) => [...local, ...incoming.filter(item => !local.some(existing => existing.id === item.id))];
+    const localItems = state.orderItems.filter(item => state.localOrderIds.includes(item.orderId));
+    return {
       settings: nextSeed.settings ?? state.settings,
-      products: nextSeed.products ?? state.products,
-      customers: nextSeed.customers ?? state.customers,
-      orders: nextSeed.orders ?? state.orders,
-      orderItems: nextSeed.orderItems ?? state.orderItems,
-      receipts: nextSeed.receipts ?? state.receipts,
+      products: nextSeed.products?.map(product => ({ ...product, stockQty: product.trackInventory ? Math.max(0, product.stockQty - localItems.filter(item => item.productId === product.id).reduce((sum, item) => sum + item.qty, 0)) : product.stockQty })) ?? state.products,
+      customers: merge(nextSeed.customers ?? state.customers, state.customers.filter(customer => localCustomerIds.has(customer.id))),
+      orders: merge(nextSeed.orders ?? state.orders, localOrders),
+      orderItems: merge(nextSeed.orderItems ?? state.orderItems, localItems),
+      receipts: merge(nextSeed.receipts ?? state.receipts, state.receipts.filter(receipt => state.localOrderIds.includes(receipt.orderId))),
       inventoryAdjustments: nextSeed.inventoryAdjustments ?? state.inventoryAdjustments
-    })),
+    };
+  }),
   updateSettings: (settings) =>
     set((state) => ({
       settings: {
@@ -202,7 +219,9 @@ export const useStorefrontStore = create<StorefrontState>((set, get) => ({
   addToCart: (productId, qty = 1, size) =>
     set((state) => {
       const product = state.products.find((item) => item.id === productId);
-      if (!product || product.status !== "active") return state;
+      if (!product || product.status !== "active" || !Number.isInteger(qty) || qty < 1 || (product.trackInventory && product.stockQty < 1)) return state;
+      const requiredSizes=storefrontProductSizes(product);
+      if(requiredSizes.length&&!requiredSizes.includes(size??""))return state;
       const existing = state.cart.find((item) => item.productId === productId && item.size === size);
       const nextQty = Math.min((existing?.qty ?? 0) + qty, product.trackInventory ? Math.max(product.stockQty, 0) : 99);
       return {
@@ -224,10 +243,12 @@ export const useStorefrontStore = create<StorefrontState>((set, get) => ({
     if (!state.cart.length) return null;
     const cartProducts = state.cart.map((item) => ({ cartItem: item, product: state.products.find((product) => product.id === item.productId) })).filter((item): item is { cartItem: StorefrontCartItem; product: StorefrontProduct } => Boolean(item.product));
     if (!cartProducts.length) return null;
-    const hasStockProblem = cartProducts.some(({ cartItem, product }) => product.trackInventory && product.stockQty < cartItem.qty);
+    const quantities = new Map<string, number>();
+    for (const { cartItem, product } of cartProducts) quantities.set(product.id, (quantities.get(product.id) ?? 0) + cartItem.qty);
+    const hasStockProblem = cartProducts.some(({ cartItem, product }) => product.status !== "active" || !Number.isInteger(cartItem.qty) || cartItem.qty < 1 || (product.trackInventory && product.stockQty < (quantities.get(product.id) ?? 0)));
     if (hasStockProblem) return null;
     const existingCustomer = state.customers.find((customer) => customer.email.toLowerCase() === input.email.toLowerCase());
-    const customer: StorefrontCustomer = existingCustomer ?? { id: id("cust"), orgId: storefrontOrgId, name: input.name, email: input.email, createdAt: new Date().toISOString() };
+    const customer: StorefrontCustomer = existingCustomer ? { ...existingCustomer, name: input.name.trim() } : { id: id("cust"), orgId: storefrontOrgId, name: input.name, email: input.email, createdAt: new Date().toISOString() };
     const totals = cartTotals(state.products, state.cart, state.settings.taxRate);
     const order: StorefrontOrder = {
       id: id("order"),
@@ -262,20 +283,34 @@ export const useStorefrontStore = create<StorefrontState>((set, get) => ({
       .filter((item) => state.products.find((product) => product.id === item.productId)?.trackInventory)
       .map((item) => ({ id: id("adj"), orgId: storefrontOrgId, productId: item.productId, delta: -item.qty, reason: `Order ${receiptNumber}`, createdAt: new Date().toISOString() }));
     set({
-      customers: existingCustomer ? state.customers : [customer, ...state.customers],
+      customers: existingCustomer ? state.customers.map(item => item.id === customer.id ? customer : item) : [customer, ...state.customers],
       orders: [order, ...state.orders],
       orderItems: [...items, ...state.orderItems],
       receipts: [receipt, ...state.receipts],
       inventoryAdjustments: [...adjustments, ...state.inventoryAdjustments],
       products: state.products.map((product) => {
-        const orderItem = items.find((item) => item.productId === product.id);
-        return orderItem && product.trackInventory ? { ...product, stockQty: Math.max(0, product.stockQty - orderItem.qty) } : product;
+        const quantity = quantities.get(product.id) ?? 0;
+        return quantity && product.trackInventory ? { ...product, stockQty: Math.max(0, product.stockQty - quantity) } : product;
       }),
       cart: [],
-      lastOrderId: order.id
+      lastOrderId: order.id,
+      localOrderIds: [...state.localOrderIds, order.id],
+      demoProfile: { name: input.name.trim(), email: input.email.trim(), shipping: input.shipping.trim() }
     });
     return order;
   }
+}), {
+  name: "eclipse-storefront-demo-v1",
+  storage: createJSONStorage(() => sessionStorage),
+  skipHydration: true,
+  partialize: state => ({
+    cart: state.cart, savedProductIds: state.savedProductIds, localOrderIds: state.localOrderIds,
+    lastOrderId: state.lastOrderId, demoProfile: state.demoProfile,
+    orders: state.orders.filter(order => state.localOrderIds.includes(order.id)),
+    orderItems: state.orderItems.filter(item => state.localOrderIds.includes(item.orderId)),
+    receipts: state.receipts.filter(receipt => state.localOrderIds.includes(receipt.orderId)),
+    customers: state.customers.filter(customer => state.orders.some(order => state.localOrderIds.includes(order.id) && order.customerId === customer.id))
+  })
 }));
 
 export function selectCartTotals(state: Pick<StorefrontState, "products" | "cart" | "settings">) {

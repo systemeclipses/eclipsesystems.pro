@@ -2,6 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { StorefrontCart } from "@/components/app/storefront-cart";
+import { runwaySizes } from "@/lib/storefront-runway-data";
+import { StorefrontCollectionCarousel } from "@/components/app/storefront-collection-carousel";
+import { StorefrontRunway } from "@/components/app/storefront-runway";
 import {
   Archive,
   ArrowRight,
@@ -24,7 +28,7 @@ import {
 } from "lucide-react";
 import { formatStoreMoney, type StorefrontOrderStatus, type StorefrontProduct, type StorefrontSeed } from "@/lib/storefront-data";
 import { selectCartTotals, useStorefrontStore, type StorefrontState } from "@/lib/storefront-store";
-import { productImageUrl, storefrontColorways } from "@/lib/storefront-taxonomy";
+import { productImageUrl, productImages, storefrontColorways } from "@/lib/storefront-taxonomy";
 
 type AdminView = "dashboard" | "catalog" | "checkout" | "orders" | "customers" | "inventory" | "receipts" | "admin" | "packages" | "account";
 type ShopView = "home" | "product" | "cart" | "checkout" | "confirmation" | "account" | "wishlist";
@@ -68,6 +72,8 @@ function shoppable(product: StorefrontProduct) {
 }
 
 function productSizes(product: StorefrontProduct) {
+  const sizes = runwaySizes(product);
+  if (sizes) return sizes;
   if (product.category === "Youth / Kids") return youthSizes;
   if (product.category === "Men's" || product.category === "Women's") return apparelSizes;
   if (product.name.toLowerCase().includes("socks")) return ["S/M", "L/XL"];
@@ -132,7 +138,7 @@ function ShopProductCard({ product, saved, onOpen, onAdd, onSave }: { product: S
           <button type="button" onClick={onOpen} className="grid h-10 w-12 place-items-center overflow-hidden rounded-md border border-[#7f3f2f] bg-white p-1 shadow-sm">
             {imageUrl ? <img src={imageUrl} alt="" className="h-full w-full object-contain" /> : <ShopCategoryIcon category={product.category} />}
           </button>
-          {storefrontColorways.map((colorway) => (
+          {productImages(product).filter(image => image.slug !== "shown" && image.slug !== "as-worn").map((colorway) => (
             <button key={colorway.slug} type="button" onClick={onOpen} aria-label={`${colorway.name} colorway`} className="grid h-9 w-8 place-items-center rounded-md border border-[#e1dccd] bg-[#fbfaf6] shadow-sm">
               <span className="h-3 w-4 rounded-full" style={{ backgroundColor: colorway.hex }} />
             </button>
@@ -488,13 +494,12 @@ export function StorefrontPublicApp({ initialView = "home", productId, initialSe
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<(typeof categories)[number]>("All");
   const [customer, setCustomer] = useState({ name: "", email: "", shipping: "" });
-  const [savedProductIds, setSavedProductIds] = useState<string[]>([]);
+  const savedProductIds = store.savedProductIds;
   const [location, setLocation] = useState("Select Your Location");
   const [showLocations, setShowLocations] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState("Mock card");
   const [favoriteShelf, setFavoriteShelf] = useState<"Everyday" | "Travel" | "Collectibles">("Everyday");
   const [hoverMenu, setHoverMenu] = useState<"new" | "shop" | "men" | "women" | null>(null);
-  const [heroSlide, setHeroSlide] = useState(0);
   const [selectedSizeByProduct, setSelectedSizeByProduct] = useState<Record<string, string>>({});
   const products = store.products.filter(shoppable).filter((product) => category === "All" || product.category === category).filter((product) => `${product.name} ${product.description}`.toLowerCase().includes(query.toLowerCase()));
   const activeProducts = store.products.filter(shoppable);
@@ -509,22 +514,7 @@ export function StorefrontPublicApp({ initialView = "home", productId, initialSe
     if (favoriteShelf === "Collectibles") return ["Stickers & Decals", "Prints", "Accessories"].includes(product.category);
     return ["Men's", "Women's", "Youth / Kids"].includes(product.category);
   });
-  const heroSlides = [
-    { image: "/storefront/hero-merch-1.png", alt: "Person wearing Eclipse forest tee and cap", category: "Men's" as const, eyebrow: "Eclipse merch line", title: "New colors, field ready.", copy: "Soft tees, caps, and everyday crew staples built around the Eclipse palette." },
-    { image: "/storefront/hero-merch-2.png", alt: "Person wearing Eclipse sage crop tee and dark hoodie", category: "Women's" as const, eyebrow: "New layers", title: "Soft goods for long days.", copy: "Crops, hoodies, and relaxed layers that move from shop floor to weekend." },
-    { image: "/storefront/hero-merch-3.png", alt: "People wearing Eclipse crewneck, hoodie, beanie, tote, and bottle", category: "Accessories" as const, eyebrow: "Crew favorites", title: "Built for the whole kit.", copy: "Drinkware, totes, beanies, and prints that make the merch line feel complete." }
-  ];
-  const categoryHero = {
-    "Men's": { ...heroSlides[0], eyebrow: "Men's merch", title: "Men's Eclipse layers.", copy: "Tees, hoodies, joggers, and headwear in the darker side of the Eclipse palette." },
-    "Women's": { ...heroSlides[1], eyebrow: "Women's merch", title: "Women's Eclipse essentials.", copy: "Crops, tanks, hoodies, leggings, and soft layers with clean logo placement." },
-    "Youth / Kids": { ...heroSlides[2], eyebrow: "Youth merch", title: "Smaller sizes, same Eclipse feel.", copy: "Youth tees and hoodies made to match the rest of the shop drop." },
-    Headwear: { ...heroSlides[0], eyebrow: "Headwear", title: "Caps and beanies up front.", copy: "Structured caps, easy beanies, and everyday headwear with a clean Eclipse mark." },
-    Accessories: { ...heroSlides[2], eyebrow: "Accessories", title: "The whole everyday kit.", copy: "Totes, lanyards, pins, and small goods that round out the Eclipse merch wall." },
-    "Stickers & Decals": { ...heroSlides[2], eyebrow: "Stickers & decals", title: "Small pieces, sharp mark.", copy: "Sticker packs and decals for laptops, windows, bottles, and shop counters." },
-    Drinkware: { ...heroSlides[2], eyebrow: "Drinkware", title: "Mugs, bottles, and daily carry.", copy: "Clean Eclipse drinkware for the desk, shop floor, and commute." },
-    Prints: { ...heroSlides[2], eyebrow: "Prints", title: "Eclipse wall pieces.", copy: "Mini prints and counter cards with the same quiet storefront look." }
-  } satisfies Partial<Record<(typeof categories)[number], (typeof heroSlides)[number]>>;
-  const activeHero = category === "All" ? heroSlides[heroSlide] : categoryHero[category] ?? heroSlides[heroSlide];
+
   const collectionCards: Array<{ label: string; action: string; category: (typeof categories)[number]; product?: StorefrontProduct; className: string; imageClassName?: string }> = [
     {
       label: "New Arrivals",
@@ -577,7 +567,7 @@ export function StorefrontPublicApp({ initialView = "home", productId, initialSe
       label: "Men's",
       columns: [
         { title: "Men's", links: ["Shop All", "Tees", "Hoodies"] },
-        { title: "Customer Favorites", links: ["Heavyweight Logo Tee", "Vintage Wash Hoodie", "Trail Crew Beanie"] },
+        { title: "Customer Favorites", links: ["Heavyweight Tee", "Vintage Wash Hoodie", "Trail Crew Beanie"] },
         { title: "Apparel & Accessories", links: ["Long Sleeves", "Joggers", "Caps"] }
       ]
     },
@@ -585,7 +575,7 @@ export function StorefrontPublicApp({ initialView = "home", productId, initialSe
       label: "Women's",
       columns: [
         { title: "Women's", links: ["Shop All", "Crops", "Tanks"] },
-        { title: "Customer Favorites", links: ["Soft Crop Tee", "Vintage Wash Hoodie", "Logo Leggings"] },
+        { title: "Customer Favorites", links: ["Crop Tee", "Vintage Wash Hoodie", "Performance Legging"] },
         { title: "Apparel & Accessories", links: ["Hoodies", "Totes", "Drinkware"] }
       ]
     }
@@ -609,12 +599,7 @@ export function StorefrontPublicApp({ initialView = "home", productId, initialSe
     }
   }, [selectedProduct, selectedSizeByProduct]);
 
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setHeroSlide((current) => (current + 1) % heroSlides.length);
-    }, 8500);
-    return () => window.clearInterval(timer);
-  }, [heroSlides.length]);
+
 
   function openProduct(id: string) {
     setSelectedProductId(id);
@@ -625,13 +610,10 @@ export function StorefrontPublicApp({ initialView = "home", productId, initialSe
     setCategory(next);
     setView("home");
     setHoverMenu(null);
-    if (next === "Men's") setHeroSlide(0);
-    if (next === "Women's") setHeroSlide(1);
-    if (!["All", "Men's", "Women's"].includes(next)) setHeroSlide(2);
   }
 
   function toggleSaved(productId: string) {
-    setSavedProductIds((current) => current.includes(productId) ? current.filter((id) => id !== productId) : [...current, productId]);
+    store.toggleSavedProduct(productId);
   }
 
   function addProductAndOpenCart(productId: string) {
@@ -708,44 +690,7 @@ export function StorefrontPublicApp({ initialView = "home", productId, initialSe
       <main className="mx-auto max-w-[1760px] px-6 py-7">
         {view === "home" ? (
           <div>
-            <section className="relative min-h-[560px] overflow-hidden bg-[#16241c] text-[#f4eadb]">
-              <div className="absolute left-0 top-24 z-20 hidden w-52 bg-[#f4eadb] p-9 text-[#0c1410] shadow-xl md:block">
-                <p className="text-xs font-black uppercase tracking-[0.16em] text-[#46674b]">Featured</p>
-                <div className="mt-5 grid gap-2 text-sm font-black">
-                  <button onClick={() => openCategory("Men's")} className="text-left hover:text-[#46674b]">Men's Tees</button>
-                  <button onClick={() => openCategory("Women's")} className="text-left hover:text-[#46674b]">Women's Layers</button>
-                  <button onClick={() => openCategory("Headwear")} className="text-left hover:text-[#46674b]">New Headwear</button>
-                </div>
-              </div>
-              {(category === "All" ? heroSlides : [activeHero]).map((slide, index) => (
-                <img
-                  key={slide.image}
-                  src={slide.image}
-                  alt={slide.alt}
-                  className={`absolute inset-0 h-full w-full object-cover transition duration-700 ${category !== "All" || heroSlide === index ? "opacity-100" : "opacity-0"}`}
-                />
-              ))}
-              <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,20,16,0.82),rgba(12,20,16,0.28)_48%,rgba(12,20,16,0.72)),linear-gradient(0deg,rgba(12,20,16,0.44),rgba(12,20,16,0.08)_45%,rgba(12,20,16,0.28))]" />
-              <div className="relative z-10 ml-auto flex min-h-[560px] max-w-2xl flex-col justify-center px-6 py-12 text-right md:px-12">
-                <p className="text-sm font-black uppercase tracking-[0.18em] text-[#aebd84]">{activeHero.eyebrow}</p>
-                <h1 className="mt-4 font-title text-5xl font-black leading-[0.9] md:text-7xl">{activeHero.title}</h1>
-                <p className="mt-4 text-sm font-black md:text-base">{activeHero.copy}</p>
-                <div className="mt-7 flex justify-end gap-3">
-                  <button onClick={() => openCategory(activeHero.category)} className="h-11 bg-[#aebd84] px-6 text-xs font-black uppercase text-[#0c1410]">Shop Now</button>
-                  <button onClick={() => openCategory("All")} className="h-11 border border-[#aebd84] bg-[#0c1410]/35 px-6 text-xs font-black uppercase text-[#f4eadb]">Shop All</button>
-                </div>
-              </div>
-              <div className={`absolute bottom-6 right-8 z-10 hidden gap-2 md:flex ${category === "All" ? "" : "opacity-0"}`}>
-                {heroSlides.map((slide, index) => (
-                  <button
-                    key={slide.image}
-                    onClick={() => setHeroSlide(index)}
-                    aria-label={`Show hero slide ${index + 1}`}
-                    className={`h-2.5 w-2.5 rounded-full ${heroSlide === index ? "bg-[#f4eadb]" : "bg-[#f4eadb]/50"}`}
-                  />
-                ))}
-              </div>
-            </section>
+            {category === "Women's" ? <StorefrontCollectionCarousel key="womens" audience="womens" products={store.products} /> : category === "Youth / Kids" ? <StorefrontCollectionCarousel key="youth" audience="youth" products={store.products} /> : category === "All" || category === "Men's" ? <StorefrontRunway products={store.products} /> : null}
             <section className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               {collectionCards.map((card) => (
                 <button
@@ -837,8 +782,7 @@ export function StorefrontPublicApp({ initialView = "home", productId, initialSe
 }
 
 function CartView({ cartProducts, totals, onCheckout }: { cartProducts: Array<{ item: { productId: string; qty: number; size?: string }; product: StorefrontProduct }>; totals: { subtotalCents: number; taxCents: number; totalCents: number }; onCheckout: () => void }) {
-  const store = useStorefrontStore();
-  return <section className="grid gap-5 lg:grid-cols-[1fr_360px]"><Panel title="Cart"><div className="grid gap-3">{cartProducts.map(({ item, product }) => <div key={`${product.id}-${item.size ?? "one-size"}`} className="grid gap-3 rounded-sm bg-[#0c1410] p-3 md:grid-cols-[1fr_120px_100px] md:items-center"><div><p className="font-bold">{product.name}</p><p className="text-sm text-[#9aa896]">{[item.size ? `Size ${item.size}` : null, money(product.priceCents, product.currency)].filter(Boolean).join(" · ")}</p></div><input type="number" min={1} value={item.qty} onChange={(event) => store.updateCartQty(product.id, Number(event.target.value), item.size)} className={fieldClass()} /><button onClick={() => store.removeFromCart(product.id, item.size)} className="h-10 rounded-md border border-[#2a3a2f] text-sm font-bold text-[#aebd84]">Remove</button></div>)}</div></Panel><OrderSummary totals={totals} action={<button disabled={!cartProducts.length} onClick={onCheckout} className="mt-4 h-11 w-full rounded-md bg-[#aebd84] text-sm font-black text-[#0c1410] disabled:opacity-45">Checkout</button>} /></section>;
+  return <StorefrontCart onCheckout={onCheckout} />;
 }
 
 function OrderSummary({ totals, action }: { totals: { subtotalCents: number; taxCents: number; totalCents: number }; action?: React.ReactNode }) {

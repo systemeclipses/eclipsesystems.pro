@@ -1,9 +1,12 @@
+import brandCatalog from "./storefront-brand-catalog.json";
+import { withGenericProduct } from "./storefront-generic-products";
+import { runwayProducts } from "./storefront-runway-data";
 import "server-only";
 
 import { existsSync } from "node:fs";
 import path from "node:path";
 import postgres from "postgres";
-import { storefrontSeed, type StorefrontSeed } from "@/lib/storefront-data";
+import { storefrontSeed, type StorefrontSeed, type StorefrontProduct } from "@/lib/storefront-data";
 
 for (const envPath of [".env.local", ".env"]) {
   if (existsSync(envPath)) {
@@ -109,7 +112,7 @@ export async function getStorefrontSeed(): Promise<StorefrontSeed> {
             branding: settings.branding ?? storefrontSeed.settings.branding
           }
         : storefrontSeed.settings,
-      products: productRows.map((product) => ({
+      products: [...(brandCatalog as StorefrontProduct[]).map(product=>({...product,orgId})), ...runwayProducts.map(product => ({ ...product, orgId })), ...productRows.map((product) => ({
         id: product.id,
         orgId: product.org_id,
         name: product.name,
@@ -124,7 +127,7 @@ export async function getStorefrontSeed(): Promise<StorefrontSeed> {
         status: product.status,
         imageUrl: preferredProductImageUrl(product),
         isService: product.is_service
-      })),
+      })).map(withGenericProduct)],
       customers: customerRows.map((customer) => ({
         id: customer.id,
         orgId: customer.org_id,

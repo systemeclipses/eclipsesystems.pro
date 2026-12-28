@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
+import genericCatalog from "../lib/storefront-generic-catalog.json" with { type: "json" };
 import colorways from "../lib/storefront-merch-colorways.json" with { type: "json" };
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -443,6 +444,26 @@ async function writeDataUrl(filePath, dataUrl) {
   await writeFile(filePath, Buffer.from(base64, "base64"));
 }
 
+async function composeGenericCatalog() {
+  const genericDir = path.join(outDir, "generic");
+  await mkdir(genericDir, { recursive: true });
+  const browser = await chromium.launch({ executablePath: chromePath });
+  try {
+    const page = await browser.newPage();
+    await pageRuntime(page);
+    const sheets = new Map();
+    for (const item of genericCatalog) {
+      if (!sheets.has(item.sheet)) sheets.set(item.sheet, await imageDataUrl(path.join(sheetDir, item.sheet)));
+      const dataUrl = await page.evaluate(async ({ sheetUrl, quadrant }) => {
+        const sheet = await window.__mockup.loadImage(sheetUrl);
+        return window.__mockup.cropBase(sheet, quadrant).toDataURL("image/jpeg", .88);
+      }, { sheetUrl: sheets.get(item.sheet), quadrant: item.quadrant });
+      await writeDataUrl(path.join(genericDir, `${item.sku.toLowerCase()}.jpg`), dataUrl);
+    }
+    console.log(`Rendered ${genericCatalog.length} unbranded catalog images from the original blank mockups.`);
+  } finally { await browser.close(); }
+}
+
 async function main() {
   if (!existsSync(wordmarkPath) || !existsSync(markPath)) {
     throw new Error("Expected transparent logo PNGs in tmp/logo-render/");
@@ -506,7 +527,7 @@ async function main() {
   console.log(`generated=${generated} skipped=${skipped} contactSheet=${contactSheetPath}`);
 }
 
-main().catch((error) => {
+(process.argv.includes("--generic") ? composeGenericCatalog() : main()).catch((error) => {
   console.error(error);
   process.exit(1);
 });

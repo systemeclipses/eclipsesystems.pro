@@ -1,3 +1,5 @@
+import {isStorefrontSaleItem} from "./storefront-promotion";
+import { genericProductImage } from "./storefront-generic-products";
 import merchColorways from "@/lib/storefront-merch-colorways.json";
 import type { StorefrontProduct } from "@/lib/storefront-data";
 
@@ -71,6 +73,12 @@ export function productHref(product: StorefrontProduct) {
 }
 
 export function productType(product: StorefrontProduct) {
+  if (product.sku.startsWith("RUNWAY-")) {
+    if (/jeans/.test(product.name)) return "Jeans";
+    if (/trousers/.test(product.name)) return "Trousers";
+    if (/sneakers|shoes/.test(product.name)) return "Footwear";
+    if (/sweater/.test(product.name)) return "Knitwear";
+  }
   const text = `${product.sku} ${product.name}`.toLowerCase();
   if (/pocket/.test(text)) return "Pocket Tees";
   if (/crop|relaxed|tee|sprout|logo tee/.test(text)) return "Tees";
@@ -95,6 +103,7 @@ export function productType(product: StorefrontProduct) {
 }
 
 export function merchPlacement(product: StorefrontProduct) {
+  if (product.sku.startsWith("RUNWAY-")) return null;
   const slug = productSkuSlug(product);
   const text = `${slug} ${product.name}`.toLowerCase();
   if (slug === "mens-pocket-tee") return "left_chest_pocket";
@@ -116,12 +125,19 @@ export function defaultColorSlug(product: StorefrontProduct) {
 }
 
 export function productImageUrl(product: StorefrontProduct, colorSlug = defaultColorSlug(product)) {
+  if(product.brand&&product.imageUrl)return product.imageUrl;
+  const genericImage = genericProductImage(product.sku);
+  if (genericImage) return genericImage;
   const placement = merchPlacement(product);
   if (!placement) return product.imageUrl;
   return `/products/${productSkuSlug(product)}-${colorSlug}-${placement}.jpg`;
 }
 
 export function productImages(product: StorefrontProduct) {
+  if(product.brand&&product.imageUrl)return [{name:"Shown",slug:"shown",hex:"#929888",url:product.imageUrl}];
+  const genericImage = genericProductImage(product.sku);
+  if (genericImage) return [{ name: "Shown", slug: "shown", hex: "#929888", url: genericImage }];
+  if (product.sku.startsWith("RUNWAY-")) return [{ name: "As worn", slug: "as-worn", hex: "#687064", url: product.imageUrl! }];
   const placement = merchPlacement(product);
   if (!placement) return product.imageUrl ? [{ ...storefrontColorways[0], url: product.imageUrl }] : [];
   return storefrontColorways.map((colorway) => ({
@@ -133,7 +149,7 @@ export function productImages(product: StorefrontProduct) {
 export function productsForSegment(products: StorefrontProduct[], segment: string) {
   if (segment === "new-arrivals") return products.slice(0, 16);
   if (segment === "best-sellers") return products.filter((product) => product.stockQty <= Math.max(product.lowStockThreshold, 3)).slice(0, 16);
-  if (segment === "sale") return products.filter((product) => product.priceCents <= 2500 || product.stockQty <= Math.max(product.lowStockThreshold, 3));
+  if (segment === "sale") return products.filter(isStorefrontSaleItem);
   const audience = audienceSegments.find((item) => item.slug === segment);
   if (audience) return products.filter((product) => product.category === audience.label);
   const category = categorySegments.find((item) => item.slug === segment);

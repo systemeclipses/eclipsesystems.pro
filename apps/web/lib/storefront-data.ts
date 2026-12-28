@@ -1,3 +1,6 @@
+import brandCatalog from "./storefront-brand-catalog.json";
+import { withGenericProduct } from "./storefront-generic-products";
+import { runwayProducts } from "./storefront-runway-data";
 export type StorefrontProductStatus = "active" | "draft" | "archived";
 export type StorefrontOrderStatus = "pending" | "paid" | "fulfilled" | "refunded" | "cancelled";
 
@@ -5,9 +8,11 @@ export type StorefrontProduct = {
   id: string;
   orgId: string;
   name: string;
+  brand?: string;
   description: string;
   category: string;
   priceCents: number;
+  compareAtPriceCents?: number;
   currency: string;
   sku: string;
   trackInventory: boolean;
@@ -176,48 +181,53 @@ export const storefrontSeed: StorefrontSeed = {
     { id: "cust-nina", orgId: storefrontOrgId, name: "Nina Cole", email: "nina@example.com", createdAt: "2026-06-06T16:40:00.000Z" }
   ],
   orders: [
-    { id: "order-1001", orgId: storefrontOrgId, customerId: "cust-ada", status: "fulfilled", subtotalCents: 17800, taxCents: 1469, totalCents: 19269, currency: "USD", placedAt: "2026-06-08T15:30:00.000Z" },
-    { id: "order-1002", orgId: storefrontOrgId, customerId: "cust-marco", status: "paid", subtotalCents: 240000, taxCents: 19800, totalCents: 259800, currency: "USD", placedAt: "2026-06-10T18:10:00.000Z" },
-    { id: "order-1003", orgId: storefrontOrgId, customerId: "cust-nina", status: "pending", subtotalCents: 12900, taxCents: 1064, totalCents: 13964, currency: "USD", placedAt: "2026-06-11T11:08:00.000Z" }
+    { id: "order-1001", orgId: storefrontOrgId, customerId: "cust-ada", status: "fulfilled", subtotalCents: 6800, taxCents: 561, totalCents: 7361, currency: "USD", placedAt: "2026-06-08T15:30:00.000Z" },
+    { id: "order-1002", orgId: storefrontOrgId, customerId: "cust-marco", status: "paid", subtotalCents: 9400, taxCents: 776, totalCents: 10176, currency: "USD", placedAt: "2026-06-10T18:10:00.000Z" },
+    { id: "order-1003", orgId: storefrontOrgId, customerId: "cust-nina", status: "pending", subtotalCents: 7600, taxCents: 627, totalCents: 8227, currency: "USD", placedAt: "2026-06-11T11:08:00.000Z" }
   ],
   orderItems: [
-    { id: "item-1001-a", orgId: storefrontOrgId, orderId: "order-1001", productId: "prod-analytics", nameSnapshot: "Analytics Starter", qty: 2, unitPriceCents: 4900 },
-    { id: "item-1001-b", orgId: storefrontOrgId, orderId: "order-1001", productId: "prod-warranty", nameSnapshot: "Extended Warranty", qty: 1, unitPriceCents: 4900 },
-    { id: "item-1002-a", orgId: storefrontOrgId, orderId: "order-1002", productId: "prod-launch", nameSnapshot: "Store Launch Sprint", qty: 1, unitPriceCents: 240000 },
-    { id: "item-1003-a", orgId: storefrontOrgId, orderId: "order-1003", productId: "prod-scanner", nameSnapshot: "Counter Scanner Kit", qty: 1, unitPriceCents: 12900 }
+    { id: "item-1001-a", orgId: storefrontOrgId, orderId: "order-1001", productId: "prod-mens-heavyweight-logo-tee", nameSnapshot: "Heavyweight Tee / M", qty: 2, unitPriceCents: 2800 },
+    { id: "item-1001-b", orgId: storefrontOrgId, orderId: "order-1001", productId: "prod-accessory-crew-socks", nameSnapshot: "Crew Socks / S/M", qty: 1, unitPriceCents: 1200 },
+    { id: "item-1002-a", orgId: storefrontOrgId, orderId: "order-1002", productId: "prod-mens-vintage-wash-hoodie", nameSnapshot: "Vintage Wash Hoodie / L", qty: 1, unitPriceCents: 6200 },
+    { id: "item-1003-a", orgId: storefrontOrgId, orderId: "order-1003", productId: "prod-womens-ribbed-tank", nameSnapshot: "Ribbed Studio Tank / S", qty: 1, unitPriceCents: 2400 },
+    { id: "item-1002-b", orgId: storefrontOrgId, orderId: "order-1002", productId: "prod-headwear-classic-snapback", nameSnapshot: "Embroidered Snapback", qty: 1, unitPriceCents: 3200 },
+    { id: "item-1003-b", orgId: storefrontOrgId, orderId: "order-1003", productId: "prod-womens-performance-legging", nameSnapshot: "Performance Legging / S", qty: 1, unitPriceCents: 5200 }
   ],
   receipts: [
     { id: "receipt-1001", orgId: storefrontOrgId, orderId: "order-1001", pdfUrl: "data:application/pdf;base64,JVBERi0xLjQK", number: "ECL-1001", issuedAt: "2026-06-08T15:31:00.000Z" },
     { id: "receipt-1002", orgId: storefrontOrgId, orderId: "order-1002", pdfUrl: "data:application/pdf;base64,JVBERi0xLjQK", number: "ECL-1002", issuedAt: "2026-06-10T18:11:00.000Z" }
   ],
   inventoryAdjustments: [
-    { id: "adj-1", orgId: storefrontOrgId, productId: "prod-printer", delta: -1, reason: "Order ECL-1001", createdAt: "2026-06-08T15:30:00.000Z" },
-    { id: "adj-2", orgId: storefrontOrgId, productId: "prod-terminal", delta: -2, reason: "Demo stock reserve", createdAt: "2026-06-09T12:00:00.000Z" }
+    { id: "adj-1", orgId: storefrontOrgId, productId: "prod-mens-heavyweight-logo-tee", delta: -1, reason: "Order ECL-1001", createdAt: "2026-06-08T15:30:00.000Z" },
+    { id: "adj-2", orgId: storefrontOrgId, productId: "prod-headwear-classic-snapback", delta: -2, reason: "Demo stock reserve", createdAt: "2026-06-09T12:00:00.000Z" }
   ]
 };
+
+storefrontSeed.products = [...brandCatalog as StorefrontProduct[], ...storefrontSeed.products.map(withGenericProduct)];
+storefrontSeed.products.push(...runwayProducts.map(product => ({ ...product, orgId: storefrontOrgId })));
 
 export function formatStoreMoney(cents: number, currency = "USD") {
   return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(cents / 100);
 }
 
 export function storefrontReceiptPdfDataUrl(text: string) {
-  const escaped = text.replace(/[()\\]/g, "\\$&").replace(/\n/g, ") Tj 0 -16 Td (");
-  const stream = `BT /F1 12 Tf 50 760 Td (${escaped}) Tj ET`;
-  const pdf = `%PDF-1.4
-1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
-2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
-3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj
-4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
-5 0 obj << /Length ${stream.length} >> stream
-${stream}
-endstream endobj
-xref
-0 6
-0000000000 65535 f 
-trailer << /Root 1 0 R /Size 6 >>
-startxref
-0
-%%EOF`;
-  if (typeof window === "undefined") return `data:application/pdf;base64,${Buffer.from(pdf).toString("base64")}`;
-  return `data:application/pdf;base64,${window.btoa(unescape(encodeURIComponent(pdf)))}`;
+  const lines = text.normalize("NFKD").replace(/[^\x09\x0a\x0d\x20-\x7e]/g, "?").split("\n");
+  const escaped = lines.map(line => line.replace(/[()\\]/g, "\\$&")).join(") Tj 0 -16 Td (");
+  const stream = `BT /F1 11 Tf 45 750 Td (${escaped}) Tj ET`;
+  const objects = [
+    "<< /Type /Catalog /Pages 2 0 R >>",
+    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+    `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`
+  ];
+  let pdf = "%PDF-1.4\n";
+  const offsets = [0];
+  objects.forEach((object, i) => { offsets.push(pdf.length); pdf += `${i + 1} 0 obj\n${object}\nendobj\n`; });
+  const xref = pdf.length;
+  pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+  pdf += offsets.slice(1).map(offset => `${String(offset).padStart(10, "0")} 00000 n \n`).join("");
+  pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  if (typeof window === "undefined") return `data:application/pdf;base64,${Buffer.from(pdf, "ascii").toString("base64")}`;
+  return `data:application/pdf;base64,${window.btoa(pdf)}`;
 }

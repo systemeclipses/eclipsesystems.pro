@@ -32,7 +32,7 @@ export default async function SegmentPage({ params }: PageProps) {
   const seed = await getStorefrontSeed();
   const products = productsForSegment(activeProducts(seed), segment);
 
-  if (!segmentLabel(segment) || products.length === 0) notFound();
+  if (!segmentLabel(segment)) notFound();
 
   return <ListingPage seed={seed} segment={segment} products={products} />;
 }
