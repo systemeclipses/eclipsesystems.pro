@@ -14,6 +14,7 @@ const productLinks = [
 ] as const;
 
 const resourceLinks = [
+  ["Workflow review", "/workflow-review"],
   ["Blog", "/blog"],
   ["Webinars", "/webinars"],
   ["Help Center", "/help-center"],
