@@ -10,7 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages = ["/about", "/workflow-review", "/", "/pricing", "/demos", "/features", "/industries", "/locations", "/contact", "/utbms", "/glossary", "/blog", "/vs", "/help-center", "/webinars", "/developer-documentation", "/invoice-template"];
   const articles = [...additionalBlogPosts, { slug: "approved-time-invoices", publishedAt: "2026-06-17" }].filter(post => !isProductLegacyPost(post.slug));
   // Main content changed on these routes; do not refresh every page for a shared footer edit.
-  const sprintRevised = new Set(["/about", "/workflow-review", "/blog", "/pricing", "/vs", "/demos", "/contact", "/schedule-demo"]);
+  const sprintRevised = new Set(["/about", "/workflow-review", "/locations", "/blog", "/pricing", "/vs", "/demos", "/contact", "/schedule-demo"]);
   return [
     ...pages.map(path => ({ url: absoluteUrl(path), ...(sprintRevised.has(path) ? { lastModified: "2026-12-28" } : changed.has(path) ? { lastModified: ["/features", "/locations"].includes(path) ? servicesRevised : revised } : {}), changeFrequency: "monthly" as const, priority: path === "/" ? 1 : 0.75 })),
     ...plans.map(plan => ({ url: absoluteUrl(`/plans/${plan.slug}`), ...(plan.slug === "storefront" ? { lastModified: "2026-12-28" } : plan.slug === "operations-hub" ? { lastModified: revised } : {}), changeFrequency: "monthly" as const, priority: 0.8 })),
