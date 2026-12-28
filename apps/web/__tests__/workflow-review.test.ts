@@ -12,7 +12,7 @@ describe("local workflow planning brief", () => {
     const brief = buildWorkflowBrief(complete); expect(brief.ok).toBe(true);
     if (brief.ok) { expect(brief.estimate).toBeNull(); expect(brief.text).not.toContain("hours each week"); expect(brief.limit).toContain("pricing"); }
   });
-  it.each([["0", "0", "0 minutes"], ["10", "6", "1 hours"], ["1", "0.5", "0.5 minutes"], ["10000", "480", "80,000 hours"]])("bounds and labels the planning estimate %s × %s", (repeats, minutes, expected) => {
+  it.each([["0", "0", "0 minutes"], ["10", "6", "1 hour"], ["1", "1", "1 minute"], ["1", "0.5", "0.5 minutes"], ["10000", "480", "80,000 hours"]])("bounds and labels the planning estimate %s × %s", (repeats, minutes, expected) => {
     const brief = buildWorkflowBrief({ ...complete, repeats, minutes }); expect(brief.ok).toBe(true);
     if (brief.ok) { expect(brief.estimate).toContain(expected); expect(brief.estimate).toContain("not verified or guaranteed savings"); }
   });

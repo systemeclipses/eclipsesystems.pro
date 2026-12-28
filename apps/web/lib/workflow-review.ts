@@ -29,9 +29,13 @@ export function buildWorkflowBrief(answers: ReviewAnswers) {
   const method = handoffMethods[answers.method as keyof typeof handoffMethods];
   const gap = handoffGaps[answers.gap as keyof typeof handoffGaps];
   const totalMinutes = Number(answers.repeats) * Number(answers.minutes);
-  const amount = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 }).format(totalMinutes < 60 ? totalMinutes : totalMinutes / 60);
-  const unit = totalMinutes < 60 ? "minutes" : "hours";
-  const estimate = answers.repeats === "" ? null : `Your planning estimate: ${amount} ${unit} each week currently spent on this task (${answers.repeats} times × ${answers.minutes} minutes). This is time to investigate, not verified or guaranteed savings.`;
+  const displayValue = totalMinutes < 60 ? totalMinutes : totalMinutes / 60;
+  const amount = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 }).format(displayValue);
+  const singular = new Intl.PluralRules("en-US", { maximumFractionDigits: 1 }).select(displayValue) === "one";
+  const unit = (totalMinutes < 60 ? "minute" : "hour") + (singular ? "" : "s");
+  const repeatsUnit = Number(answers.repeats) === 1 ? "time" : "times";
+  const minutesUnit = Number(answers.minutes) === 1 ? "minute" : "minutes";
+  const estimate = answers.repeats === "" ? null : `Your planning estimate: ${amount} ${unit} each week currently spent on this task (${answers.repeats} ${repeatsUnit} × ${answers.minutes} ${minutesUnit}). This is time to investigate, not verified or guaranteed savings.`;
   const limit = "A starting point for a conversation. Fit, scope, pricing and any integrations still need review.";
   return { ok: true as const, ...choice, method, gap, estimate, limit, text: ["Eclipse workflow brief", choice.title, `Current handoff: ${method}`, `Focus for review: ${gap}`, "", "Start here", choice.next, ...(estimate ? ["", estimate] : []), "", "A useful question for the team", choice.question, "", limit].join("\n") };
 }
